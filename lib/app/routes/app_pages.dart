@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../features/products/presentation/bindings/product_detail_binding.dart';
+import '../../features/products/presentation/screens/product_detail_screen.dart';
 import '../../features/products/presentation/screens/product_list_screen.dart';
 import 'app_routes.dart';
 
@@ -11,6 +13,11 @@ class AppPages {
     GetPage<void>(
       name: AppRoutes.home,
       page: () => const ProductListScreen(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.productDetail,
+      page: () => const ProductDetailScreen(),
+      binding: ProductDetailBinding(),
     ),
   ];
 }

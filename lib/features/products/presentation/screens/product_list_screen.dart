@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../../core/widgets/app_state_views.dart';
 import '../controllers/product_list_controller.dart';
 import '../widgets/cart_badge_button.dart';
@@ -155,18 +156,10 @@ class ProductListScreen extends GetView<ProductListController> {
                             final product = controller.products[index];
                             return ProductCard(
                               product: product,
-                              onTap: () {
-                                ScaffoldMessenger.of(context)
-                                  ..hideCurrentSnackBar()
-                                  ..showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        'Selected ${product.title} — Product Details coming in Feature #3.',
-                                      ),
-                                      duration: const Duration(seconds: 2),
-                                    ),
-                                  );
-                              },
+                              onTap: () => Get.toNamed(
+                                AppRoutes.productDetail,
+                                arguments: product,
+                              ),
                             );
                           },
                           childCount: controller.products.length,
