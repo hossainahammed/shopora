@@ -1,0 +1,264 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../../core/widgets/app_state_views.dart';
+import '../controllers/product_list_controller.dart';
+import '../widgets/cart_badge_button.dart';
+import '../widgets/category_chips_bar.dart';
+import '../widgets/product_card.dart';
+import '../widgets/product_search_bar.dart';
+
+class ProductListScreen extends GetView<ProductListController> {
+  const ProductListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    const horizontalPadding = 16.0;
+    const gridSpacing = 12.0;
+    final cardWidth = (screenWidth - (horizontalPadding * 2) - gridSpacing) / 2;
+    final cardHeight = (cardWidth * 1.42).clamp(235.0, 290.0);
+    final childAspectRatio = cardWidth / cardHeight;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Row(
+          children: [
+            Icon(Icons.storefront_rounded, size: 24),
+            SizedBox(width: 8),
+            Text('Shopora'),
+          ],
+        ),
+        actions: const [
+          CartBadgeButton(),
+          SizedBox(width: 4),
+        ],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+            child: Obx(
+              () => ProductSearchBar(
+                controller: controller.searchTextController,
+                hasQuery: controller.searchQuery.value.isNotEmpty,
+                onChanged: controller.onSearchChanged,
+                onClear: controller.clearSearch,
+              ),
+            ),
+          ),
+          Obx(
+            () => CategoryChipsBar(
+              categories: controller.categories.toList(),
+              selectedCategory: controller.selectedCategory.value,
+              onSelected: controller.selectCategory,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            child: Obx(() {
+              if (controller.isLoading.value && controller.products.isEmpty) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+
+              if (controller.isNoInternet.value &&
+                  controller.products.isEmpty) {
+                return RefreshIndicator(
+                  onRefresh: controller.refreshProducts,
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: AppStateView.noInternet(
+                          message: controller.errorMessage.value ??
+                              'Check your network connection and try again.',
+                          onRetry: controller.retry,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              if (controller.errorMessage.value != null &&
+                  controller.products.isEmpty) {
+                return RefreshIndicator(
+                  onRefresh: controller.refreshProducts,
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: AppStateView.error(
+                          message: controller.errorMessage.value!,
+                          onRetry: controller.retry,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              if (controller.products.isEmpty) {
+                return RefreshIndicator(
+                  onRefresh: controller.refreshProducts,
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: AppStateView.empty(
+                          title: controller.isSearching
+                              ? 'No results for "${controller.searchQuery.value.trim()}"'
+                              : 'No products available',
+                          message: controller.isSearching
+                              ? 'Try a different keyword or clear the search filter.'
+                              : 'Pull down to refresh or pick another category.',
+                          actionLabel: controller.isSearching
+                              ? 'Clear Search'
+                              : 'Refresh',
+                          onAction: controller.isSearching
+                              ? controller.clearSearch
+                              : controller.retry,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              return RefreshIndicator(
+                onRefresh: controller.refreshProducts,
+                child: CustomScrollView(
+                  controller: controller.scrollController,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        horizontalPadding,
+                        4,
+                        horizontalPadding,
+                        16,
+                      ),
+                      sliver: SliverGrid(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: gridSpacing,
+                          mainAxisSpacing: gridSpacing,
+                          childAspectRatio: childAspectRatio,
+                        ),
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) {
+                            final product = controller.products[index];
+                            return ProductCard(
+                              product: product,
+                              onTap: () {
+                                ScaffoldMessenger.of(context)
+                                  ..hideCurrentSnackBar()
+                                  ..showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        'Selected ${product.title} — Product Details coming in Feature #3.',
+                                      ),
+                                      duration: const Duration(seconds: 2),
+                                    ),
+                                  );
+                              },
+                            );
+                          },
+                          childCount: controller.products.length,
+                        ),
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: _PaginationFooter(
+                        isLoadingMore: controller.isLoadingMore.value,
+                        loadMoreError: controller.loadMoreError.value,
+                        hasMore: controller.hasMore.value,
+                        onRetryLoadMore: controller.loadMoreProducts,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PaginationFooter extends StatelessWidget {
+  const _PaginationFooter({
+    required this.isLoadingMore,
+    required this.loadMoreError,
+    required this.hasMore,
+    required this.onRetryLoadMore,
+  });
+
+  final bool isLoadingMore;
+  final String? loadMoreError;
+  final bool hasMore;
+  final VoidCallback onRetryLoadMore;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    if (isLoadingMore) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 20),
+        child: Center(
+          child: SizedBox(
+            width: 26,
+            height: 26,
+            child: CircularProgressIndicator(strokeWidth: 2.5),
+          ),
+        ),
+      );
+    }
+
+    if (loadMoreError != null) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        child: Column(
+          children: [
+            Text(
+              loadMoreError!,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: onRetryLoadMore,
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: const Text('Retry loading more'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (!hasMore) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 24),
+        child: Center(
+          child: Text(
+            'You have reached the end',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return const SizedBox(height: 20);
+  }
+}

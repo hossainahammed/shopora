@@ -2,6 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:shopora/app.dart';
 
 void main() {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const ShoporaApp());
 }
-
