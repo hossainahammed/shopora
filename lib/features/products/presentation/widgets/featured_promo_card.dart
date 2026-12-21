@@ -145,7 +145,7 @@ class _PromoBannerSlide extends StatelessWidget {
   Widget build(BuildContext context) {
     final titleColor = isDark ? AppColors.darkTextPrimary : const Color(0xFF231814);
     final buttonBg = isDark ? AppColors.primaryDark : const Color(0xFF231814);
-    final buttonTextColor = isDark ? AppColors.darkBackground : Colors.white;
+    const buttonTextColor = Colors.white;
 
     return GestureDetector(
       onTap: onShopNow,
@@ -155,7 +155,7 @@ class _PromoBannerSlide extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: isDark
-                ? const [Color(0xFF16161B), Color(0xFF24242C)]
+                ? const [Color(0xFF111C19), Color(0xFF1B2E28)]
                 : const [Color(0xFFF1E3D3), Color(0xFFE2C9AE)],
           ),
         ),

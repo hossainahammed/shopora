@@ -610,7 +610,7 @@ class _ProfileHeaderCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: theme.brightness == Brightness.dark
                         ? const LinearGradient(
-                            colors: [Color(0xFFF5F5F7), Color(0xFF52525B)],
+                            colors: [Color(0xFF34D399), Color(0xFF059669)],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           )

@@ -17,9 +17,9 @@ class ProductGridShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final baseColor =
-        isDark ? const Color(0xFF1B1B20) : const Color(0xFFEFE7DC);
+        isDark ? const Color(0xFF18221F) : const Color(0xFFEFE7DC);
     final highlightColor =
-        isDark ? const Color(0xFF2A2A32) : const Color(0xFFFAF6F0);
+        isDark ? const Color(0xFF25342F) : const Color(0xFFFAF6F0);
 
     return Shimmer.fromColors(
       baseColor: baseColor,
@@ -76,9 +76,9 @@ class CategoryChipsShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final baseColor =
-        isDark ? const Color(0xFF1B1B20) : const Color(0xFFEFE7DC);
+        isDark ? const Color(0xFF18221F) : const Color(0xFFEFE7DC);
     final highlightColor =
-        isDark ? const Color(0xFF2A2A32) : const Color(0xFFFAF6F0);
+        isDark ? const Color(0xFF25342F) : const Color(0xFFFAF6F0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,9 +133,9 @@ class ProductDetailShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final baseColor =
-        isDark ? const Color(0xFF1B1B20) : const Color(0xFFEFE7DC);
+        isDark ? const Color(0xFF18221F) : const Color(0xFFEFE7DC);
     final highlightColor =
-        isDark ? const Color(0xFF2A2A32) : const Color(0xFFFAF6F0);
+        isDark ? const Color(0xFF25342F) : const Color(0xFFFAF6F0);
 
     return Shimmer.fromColors(
       baseColor: baseColor,

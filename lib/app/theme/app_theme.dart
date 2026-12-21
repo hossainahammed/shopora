@@ -124,8 +124,8 @@ class AppTheme {
   static ThemeData get darkTheme {
     const colorScheme = ColorScheme.dark(
       primary: AppColors.primaryDark,
-      onPrimary: AppColors.darkBackground,
-      secondary: Color(0xFFD4D4D8),
+      onPrimary: Colors.white,
+      secondary: AppColors.primaryDarkLight,
       onSecondary: AppColors.darkBackground,
       surface: AppColors.darkSurface,
       onSurface: AppColors.darkTextPrimary,
@@ -181,7 +181,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.primaryDark, width: 1.3),
+          borderSide: const BorderSide(color: AppColors.primaryDark, width: 1.4),
         ),
         hintStyle: const TextStyle(
           color: AppColors.darkTextSecondary,
@@ -191,7 +191,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primaryDark,
-          foregroundColor: AppColors.darkBackground,
+          foregroundColor: Colors.white,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
@@ -206,7 +206,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primaryDark,
+          foregroundColor: AppColors.primaryDarkLight,
           side: const BorderSide(color: AppColors.darkBorder),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -216,7 +216,7 @@ class AppTheme {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.darkBackground;
+            return Colors.white;
           }
           return AppColors.darkTextSecondary;
         }),

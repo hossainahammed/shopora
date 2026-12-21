@@ -9,6 +9,7 @@ import 'package:shopora/core/widgets/app_state_views.dart';
 import 'package:shopora/core/widgets/shimmer_placeholders.dart';
 import 'package:shopora/features/cart/presentation/controllers/cart_controller.dart';
 import 'package:shopora/features/products/domain/entities/product.dart';
+import 'package:shopora/features/products/domain/entities/product_review.dart';
 import 'package:shopora/features/products/presentation/controllers/product_detail_controller.dart';
 import 'package:shopora/features/products/presentation/widgets/cart_badge_button.dart';
 import 'package:shopora/features/products/presentation/widgets/product_image_gallery.dart';
@@ -106,11 +107,13 @@ class _ProductInfoSection extends StatelessWidget {
             ? AppColors.warning
             : AppColors.success;
 
-    final stockText = !product.isInStock
-        ? 'Out of stock'
-        : product.stock <= 10
-            ? 'Only ${product.stock} left'
-            : 'In stock (${product.stock})';
+    final stockText = product.availabilityStatus != null
+        ? '${product.availabilityStatus!} (${product.stock})'
+        : !product.isInStock
+            ? 'Out of stock'
+            : product.stock <= 10
+                ? 'Only ${product.stock} left'
+                : 'In stock (${product.stock})';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -277,7 +280,261 @@ class _ProductInfoSection extends StatelessWidget {
             height: 1.55,
           ),
         ),
+        if (product.warrantyInformation != null ||
+            product.shippingInformation != null ||
+            product.returnPolicy != null) ...[
+          const SizedBox(height: 22),
+          Text(
+            'Shipping & Warranty',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 10),
+          _ProductHighlightsCard(product: product),
+        ],
+        if (product.reviews.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Customer Reviews (${product.reviews.length})',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.star_rounded,
+                    size: 17,
+                    color: AppColors.ratingStar,
+                  ),
+                  const SizedBox(width: 3),
+                  Text(
+                    product.rating.toStringAsFixed(1),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ...product.reviews.map(
+            (review) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _ReviewCard(review: review),
+            ),
+          ),
+        ],
       ],
+    );
+  }
+}
+
+class _ProductHighlightsCard extends StatelessWidget {
+  const _ProductHighlightsCard({required this.product});
+
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+
+    void addRow(IconData icon, String title, String value) {
+      if (rows.isNotEmpty) {
+        rows.add(const Divider(height: 1, indent: 46));
+      }
+      rows.add(_HighlightRow(icon: icon, title: title, value: value));
+    }
+
+    if (product.shippingInformation != null) {
+      addRow(
+        Icons.local_shipping_outlined,
+        'Shipping',
+        product.shippingInformation!,
+      );
+    }
+    if (product.warrantyInformation != null) {
+      addRow(
+        Icons.verified_user_outlined,
+        'Warranty',
+        product.warrantyInformation!,
+      );
+    }
+    if (product.returnPolicy != null) {
+      addRow(
+        Icons.assignment_return_outlined,
+        'Returns',
+        product.returnPolicy!,
+      );
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        child: Column(children: rows),
+      ),
+    );
+  }
+}
+
+class _HighlightRow extends StatelessWidget {
+  const _HighlightRow({
+    required this.icon,
+    required this.title,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String title;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 18, color: theme.colorScheme.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({required this.review});
+
+  final ProductReview review;
+
+  String _initials(String name) {
+    final parts =
+        name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return 'U';
+    if (parts.length == 1) return parts.first[0].toUpperCase();
+    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
+  }
+
+  String _formatDate(DateTime? date) {
+    if (date == null) return '';
+    final y = date.year.toString();
+    final m = date.month.toString().padLeft(2, '0');
+    final d = date.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dateText = _formatDate(review.date);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 17,
+                  backgroundColor:
+                      theme.colorScheme.primary.withValues(alpha: 0.14),
+                  child: Text(
+                    _initials(review.reviewerName),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        review.reviewerName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      if (dateText.isNotEmpty)
+                        Text(
+                          dateText,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: 11.5,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: List.generate(5, (index) {
+                    return Icon(
+                      index < review.rating
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
+                      size: 15,
+                      color: AppColors.ratingStar,
+                    );
+                  }),
+                ),
+              ],
+            ),
+            if (review.comment.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                review.comment,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  height: 1.45,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

@@ -12,6 +12,14 @@ A modern, responsive Flutter e-commerce application built with **Feature-First +
 
 ---
 
+## Live Demo & Release APK
+
+- **Video Walkthrough:** [Watch App Demo on Google Drive](https://drive.google.com/file/d/1svPnp6GkQ1FSxDx-qtSXjVQAEtWcj0Gl/view?usp=sharing)
+- **Android Release APK:** [Download `app-release.apk`](https://drive.google.com/file/d/1lvFEFZsFGnr_9mGp6h50KJo4jv11QSmn/view?usp=sharing)
+- **Public Repository:** [github.com/hossainahammed/shopora](https://github.com/hossainahammed/shopora)
+
+---
+
 ## Features Implemented
 
 ### Core Requirements
@@ -19,14 +27,14 @@ A modern, responsive Flutter e-commerce application built with **Feature-First +
 - **Featured Promo Carousel & Latest Arrivals:** Editorial showcase sections dynamically populated from the loaded product list.
 - **Debounced Search:** Real-time search bar with a **400 ms debounce** calling `GET /products/search?q={text}`.
 - **Category Filter:** Horizontal scrollable circular category bar loaded from `GET /products/categories` with an `"All"` option and a `"See all"` top sheet; selecting a category filters via `GET /products/category/{slug}`.
-- **Product Details:** Swipeable `PageView` image gallery with dot indicators and page counter, title, brand, rating, stock status badge, full description, and **discounted price** calculated from `discountPercentage` with the original price struck through. Refreshes fresh product data via `GET /products/{id}`.
+- **Product Details:** Swipeable `PageView` image gallery with dot indicators and page counter, title, brand, rating, `availabilityStatus` & stock badge, full description, **discounted price** calculated from `discountPercentage` with the original price struck through, **Shipping & Warranty** highlights (`shippingInformation`, `warrantyInformation`, `returnPolicy`), and **Customer Reviews** (`reviewerName`, star rating, date, `comment`). Refreshes fresh product data via `GET /products/{id}`.
 - **Shopping Cart & Favourites:** `"Add to Cart"` on Product Details, live reactive cart item count badge on the AppBar and bottom navbar, `+` / `−` quantity controls, remove action, favourite save button, line totals, and grand total.
 - **Cart & Favourites Persistence:** Serialized in `shared_preferences` so cart items and saved favourites survive app restarts.
 - **Checkout Summary & Order Success:** Displays itemized order summary, subtotal, fixed **`$5.00` delivery charge**, and grand total. Tapping `"Place Order"` records the order in Profile history, clears the cart (and local storage), and navigates to an animated confirmation screen.
 - **Complete UI States:** Shimmer loading skeletons, empty states, server/network error states with **Retry**, and dedicated **No-Internet** state detection + pull-to-refresh.
 
 ### Bonus & Polish
-- **Persisted Light & Dark Theme Toggle:** Luxury Warm Ivory & Espresso Day Mode and Monochrome Obsidian Night Mode persisted via `shared_preferences`.
+- **Persisted Light & Dark Theme Toggle:** Luxury Warm Ivory & Espresso Day Mode and Obsidian & Emerald Night Mode persisted via `shared_preferences`.
 - **Hero Animation:** Smooth `Hero` transition from the product grid card thumbnail into the Product Details image gallery.
 - **Cached Network Images & Shimmer Placeholders:** `cached_network_image` paired with theme-aware `shimmer` loading skeletons.
 - **Animated Splash Screen & Dedicated App Icon:** Centered animated Shopora splash screen and custom luxury app icon installed across Android launcher densities.
@@ -168,17 +176,49 @@ Output APK path: `build/app/outputs/flutter-apk/app-release.apk`
 
 ---
 
-## Screenshots
+## Video Walkthrough & Screenshots (Day Mode & Night Mode)
 
-> Add 3–5 screenshots or a short GIF/MP4 inside `docs/screenshots/` and link them below before email submission:
+> **Video Walkthrough:** [Watch the Full App Walkthrough on Google Drive](https://drive.google.com/file/d/1svPnp6GkQ1FSxDx-qtSXjVQAEtWcj0Gl/view?usp=sharing)  
+> **Release APK:** [Download `app-release.apk`](https://drive.google.com/file/d/1lvFEFZsFGnr_9mGp6h50KJo4jv11QSmn/view?usp=sharing)
 
-| Splash & Home (Day) | Home (Night) | Product Details | Cart & Checkout |
-|---|---|---|---|
-| `docs/screenshots/home_light.png` | `docs/screenshots/home_dark.png` | `docs/screenshots/details.png` | `docs/screenshots/cart_checkout.png` |
+### 1. Home Screen — Categories, Promo Banner & Latest Arrivals
 
----
+| Day Mode (Warm Ivory & Espresso) | Night Mode (Obsidian & Emerald) |
+| :---: | :---: |
+| <img src="docs/screenshots/home_light.png" alt="Home Screen Day Mode" width="260" /> | <img src="docs/screenshots/home_dark.png" alt="Home Screen Night Mode" width="260" /> |
 
-## Incomplete / Future Notes
+### 2. Product Catalog — 2-Column Grid with Quick Add & Favourites
 
-- All required features and bonus items (unit & widget tests, persisted light/dark theme, Hero animation, cached shimmer images, and release APK build support) are implemented and verified with `flutter analyze` (0 errors) and `flutter test` (all passing).
-- Profile authentication & order history are local/demo-backed because DummyJSON focuses on public product endpoints without a real checkout backend.
+| Day Mode | Night Mode |
+| :---: | :---: |
+| <img src="docs/screenshots/catalog_light.png" alt="Product Grid Day Mode" width="260" /> | <img src="docs/screenshots/catalog_dark.png" alt="Product Grid Night Mode" width="260" /> |
+
+### 3. Product Details — Swipeable Gallery, Discount, Shipping, Warranty & Reviews
+
+| Day Mode | Night Mode |
+| :---: | :---: |
+| <img src="docs/screenshots/details_light.png" alt="Product Details Day Mode" width="260" /> | <img src="docs/screenshots/details_dark.png" alt="Product Details Night Mode" width="260" /> |
+| <img src="docs/screenshots/details_reviews_light.png" alt="Product Details Reviews Day Mode" width="260" /> | <img src="docs/screenshots/details_reviews_dark.png" alt="Product Details Reviews Night Mode" width="260" /> |
+
+### 4. Shopping Cart — Quantity Controls, Favourites & Totals
+
+| Day Mode | Night Mode |
+| :---: | :---: |
+| <img src="docs/screenshots/cart_light.png" alt="Shopping Cart Day Mode" width="260" /> | <img src="docs/screenshots/cart_dark.png" alt="Shopping Cart Night Mode" width="260" /> |
+
+### 5. Checkout Summary — Subtotal, Fixed $5.00 Delivery & Place Order
+
+| Day Mode | Night Mode |
+| :---: | :---: |
+| <img src="docs/screenshots/checkout_light.png" alt="Checkout Summary Day Mode" width="260" /> | <img src="docs/screenshots/checkout_dark.png" alt="Checkout Summary Night Mode" width="260" /> |
+
+### 6. Profile — Settings, Saved Favourites, Order History & Theme Toggle
+
+| Day Mode | Night Mode |
+| :---: | :---: |
+| <img src="docs/screenshots/profile_light.png" alt="Profile Screen Day Mode" width="260" /> | <img src="docs/screenshots/profile_dark.png" alt="Profile Screen Night Mode" width="260" /> |
+
+
+
+
+

@@ -6,10 +6,11 @@ class AppColors {
   static const Color primary = Color(0xFF2B1E17);
   static const Color primarySoft = Color(0xFF4A3528);
   static const Color champagne = Color(0xFFC48B5C);
-  static const Color primaryDark = Color(0xFFF5F5F7);
+  static const Color primaryDark = Color(0xFF10B981);
+  static const Color primaryDarkLight = Color(0xFF34D399);
   static const Color accent = Color(0xFFFF5A5F);
   static const Color ratingStar = Color(0xFFFBBF24);
-  static const Color success = Color(0xFF22C55E);
+  static const Color success = Color(0xFF10B981);
   static const Color warning = Color(0xFFF59E0B);
   static const Color error = Color(0xFFEF4444);
 
@@ -20,10 +21,10 @@ class AppColors {
   static const Color lightTextPrimary = Color(0xFF1E1612);
   static const Color lightTextSecondary = Color(0xFF7C7066);
 
-  static const Color darkBackground = Color(0xFF0A0A0C);
-  static const Color darkSurface = Color(0xFF141417);
-  static const Color darkSurfaceVariant = Color(0xFF1D1D22);
-  static const Color darkBorder = Color(0xFF27272E);
-  static const Color darkTextPrimary = Color(0xFFF5F5F7);
-  static const Color darkTextSecondary = Color(0xFF9A9AA6);
+  static const Color darkBackground = Color(0xFF0B0F0E);
+  static const Color darkSurface = Color(0xFF141B19);
+  static const Color darkSurfaceVariant = Color(0xFF1C2623);
+  static const Color darkBorder = Color(0xFF25332F);
+  static const Color darkTextPrimary = Color(0xFFF4F7F6);
+  static const Color darkTextSecondary = Color(0xFF8DA29B);
 }

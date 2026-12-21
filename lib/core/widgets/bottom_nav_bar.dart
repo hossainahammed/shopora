@@ -28,14 +28,14 @@ class BottomNavBar extends StatelessWidget {
         ? const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFFFFFFF), Color(0xFFDCDCE2)],
+            colors: [Color(0xFF22D39A), Color(0xFF0A9A6B)],
           )
         : const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [Color(0xFF3E2C22), Color(0xFF1E140F)],
           );
-    final fabIconColor = isDark ? AppColors.darkBackground : Colors.white;
+    const fabIconColor = Colors.white;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Padding(

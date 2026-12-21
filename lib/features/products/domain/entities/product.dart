@@ -1,3 +1,5 @@
+import 'package:shopora/features/products/domain/entities/product_review.dart';
+
 class Product {
   const Product({
     required this.id,
@@ -11,6 +13,11 @@ class Product {
     required this.brand,
     required this.thumbnail,
     required this.images,
+    this.warrantyInformation,
+    this.shippingInformation,
+    this.availabilityStatus,
+    this.returnPolicy,
+    this.reviews = const [],
   });
 
   final int id;
@@ -24,6 +31,11 @@ class Product {
   final String? brand;
   final String thumbnail;
   final List<String> images;
+  final String? warrantyInformation;
+  final String? shippingInformation;
+  final String? availabilityStatus;
+  final String? returnPolicy;
+  final List<ProductReview> reviews;
 
   bool get hasDiscount => discountPercentage > 0;
 

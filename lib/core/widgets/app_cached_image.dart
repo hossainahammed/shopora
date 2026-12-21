@@ -52,9 +52,9 @@ class AppCachedImage extends StatelessWidget {
 
   Widget _buildShimmerPlaceholder(bool isDark) {
     final baseColor =
-        isDark ? const Color(0xFF1B1B20) : const Color(0xFFEFE7DC);
+        isDark ? const Color(0xFF18221F) : const Color(0xFFEFE7DC);
     final highlightColor =
-        isDark ? const Color(0xFF2A2A32) : const Color(0xFFFAF6F0);
+        isDark ? const Color(0xFF25342F) : const Color(0xFFFAF6F0);
 
     return Shimmer.fromColors(
       baseColor: baseColor,

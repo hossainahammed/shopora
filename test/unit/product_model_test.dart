@@ -22,6 +22,26 @@ void main() {
           'https://cdn.dummyjson.com/1.webp',
           'https://cdn.dummyjson.com/2.webp',
         ],
+        'warrantyInformation': '3 year warranty',
+        'shippingInformation': 'Ships overnight',
+        'availabilityStatus': 'In Stock',
+        'returnPolicy': '30 days return policy',
+        'reviews': [
+          {
+            'rating': 4,
+            'comment': 'Highly impressed!',
+            'date': '2025-04-30T09:41:02.053Z',
+            'reviewerName': 'Ruby Andrews',
+            'reviewerEmail': 'ruby.andrews@x.dummyjson.com',
+          },
+          {
+            'rating': 5,
+            'comment': 'Awesome product!',
+            'date': '2025-04-30T09:41:02.053Z',
+            'reviewerName': 'Leah Henderson',
+            'reviewerEmail': 'leah.henderson@x.dummyjson.com',
+          },
+        ],
       };
 
       final product = ProductModel.fromJson(json);
@@ -37,6 +57,14 @@ void main() {
       expect(product.stock, 24);
       expect(product.isInStock, isTrue);
       expect(product.galleryImages.length, 2);
+      expect(product.warrantyInformation, '3 year warranty');
+      expect(product.shippingInformation, 'Ships overnight');
+      expect(product.availabilityStatus, 'In Stock');
+      expect(product.returnPolicy, '30 days return policy');
+      expect(product.reviews.length, 2);
+      expect(product.reviews.first.reviewerName, 'Ruby Andrews');
+      expect(product.reviews.first.comment, 'Highly impressed!');
+      expect(product.reviews.first.rating, 4);
     });
 
     test('handles missing brand, zero discount, and empty images list safely',
