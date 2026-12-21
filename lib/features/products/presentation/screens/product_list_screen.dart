@@ -151,10 +151,15 @@ class ProductListScreen extends GetView<ProductListController> {
                     slivers: [
                       SliverFillRemaining(
                         hasScrollBody: false,
-                        child: AppStateView.noInternet(
-                          message: controller.errorMessage.value ??
-                              'Check your network connection and try again.',
-                          onRetry: controller.retry,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            bottom: isEmbeddedInShell ? 104 : 0,
+                          ),
+                          child: AppStateView.noInternet(
+                            message: controller.errorMessage.value ??
+                                'Check your network connection and try again.',
+                            onRetry: controller.retry,
+                          ),
                         ),
                       ),
                     ],
@@ -171,9 +176,14 @@ class ProductListScreen extends GetView<ProductListController> {
                     slivers: [
                       SliverFillRemaining(
                         hasScrollBody: false,
-                        child: AppStateView.error(
-                          message: controller.errorMessage.value!,
-                          onRetry: controller.retry,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            bottom: isEmbeddedInShell ? 104 : 0,
+                          ),
+                          child: AppStateView.error(
+                            message: controller.errorMessage.value!,
+                            onRetry: controller.retry,
+                          ),
                         ),
                       ),
                     ],
@@ -189,19 +199,24 @@ class ProductListScreen extends GetView<ProductListController> {
                     slivers: [
                       SliverFillRemaining(
                         hasScrollBody: false,
-                        child: AppStateView.empty(
-                          title: controller.isSearching
-                              ? 'No results for "${controller.searchQuery.value.trim()}"'
-                              : 'No products available',
-                          message: controller.isSearching
-                              ? 'Try a different keyword or clear the search filter.'
-                              : 'Pull down to refresh or pick another category.',
-                          actionLabel: controller.isSearching
-                              ? 'Clear Search'
-                              : 'Refresh',
-                          onAction: controller.isSearching
-                              ? controller.clearSearch
-                              : controller.retry,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            bottom: isEmbeddedInShell ? 104 : 0,
+                          ),
+                          child: AppStateView.empty(
+                            title: controller.isSearching
+                                ? 'No results for "${controller.searchQuery.value.trim()}"'
+                                : 'No products available',
+                            message: controller.isSearching
+                                ? 'Try a different keyword or clear the search filter.'
+                                : 'Pull down to refresh or pick another category.',
+                            actionLabel: controller.isSearching
+                                ? 'Clear Search'
+                                : 'Refresh',
+                            onAction: controller.isSearching
+                                ? controller.clearSearch
+                                : controller.retry,
+                          ),
                         ),
                       ),
                     ],
