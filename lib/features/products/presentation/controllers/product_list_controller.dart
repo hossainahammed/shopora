@@ -17,6 +17,7 @@ class ProductListController extends GetxController {
 
   final ScrollController scrollController = ScrollController();
   final TextEditingController searchTextController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
   final Debouncer _searchDebouncer = Debouncer(
     duration: const Duration(milliseconds: AppConstants.searchDebounceMs),
   );
@@ -54,6 +55,7 @@ class ProductListController extends GetxController {
     scrollController.removeListener(_onScroll);
     scrollController.dispose();
     searchTextController.dispose();
+    searchFocusNode.dispose();
     _searchDebouncer.dispose();
     super.onClose();
   }
@@ -216,6 +218,17 @@ class ProductListController extends GetxController {
       );
     }
     fetchProducts(reset: true);
+  }
+
+  void focusSearch() {
+    if (scrollController.hasClients) {
+      scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    }
+    searchFocusNode.requestFocus();
   }
 
   void retry() {

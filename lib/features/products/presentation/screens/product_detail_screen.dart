@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/app_state_views.dart';
@@ -304,32 +305,55 @@ class _BottomAddToCartBar extends StatelessWidget {
         top: false,
         child: Obx(() {
           final qtyInCart = cartController.quantityForProduct(product.id);
-          return SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: product.isInStock
-                  ? () async {
-                      await cartController.addToCart(product);
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(
-                            content: Text('${product.title} added to cart'),
-                            duration: const Duration(seconds: 2),
-                          ),
-                        );
-                    }
-                  : null,
-              icon: const Icon(Icons.add_shopping_cart_rounded),
-              label: Text(
-                !product.isInStock
-                    ? 'Out of Stock'
-                    : qtyInCart > 0
-                        ? 'Add Another ($qtyInCart in cart)'
-                        : 'Add to Cart',
+          return Row(
+            children: [
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: product.isInStock
+                      ? () async {
+                          await cartController.addToCart(product);
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              SnackBar(
+                                content: Text('${product.title} added to cart'),
+                                duration: const Duration(seconds: 2),
+                                action: SnackBarAction(
+                                  label: 'View Cart',
+                                  onPressed: () => Get.toNamed(AppRoutes.cart),
+                                ),
+                              ),
+                            );
+                        }
+                      : null,
+                  icon: const Icon(Icons.add_shopping_cart_rounded),
+                  label: Text(
+                    !product.isInStock
+                        ? 'Out of Stock'
+                        : qtyInCart > 0
+                            ? 'Add Another ($qtyInCart in cart)'
+                            : 'Add to Cart',
+                  ),
+                ),
               ),
-            ),
+              if (qtyInCart > 0) ...[
+                const SizedBox(width: 10),
+                OutlinedButton(
+                  onPressed: () => Get.toNamed(AppRoutes.cart),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text('Cart'),
+                ),
+              ],
+            ],
           );
         }),
       ),

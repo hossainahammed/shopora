@@ -6,6 +6,8 @@ import '../../features/cart/presentation/controllers/cart_controller.dart';
 import '../../features/products/data/repositories/mock_product_repository.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/presentation/controllers/product_list_controller.dart';
+import '../../features/profile/presentation/controllers/profile_controller.dart';
+import '../shell/main_shell_controller.dart';
 
 /// Root GetX dependency injection binding initialized at app startup.
 class InitialBinding extends Bindings {
@@ -18,6 +20,12 @@ class InitialBinding extends Bindings {
       Get.put<CartRepository>(InMemoryCartRepository(), permanent: true);
     }
 
+    if (!Get.isRegistered<MainShellController>()) {
+      Get.put<MainShellController>(MainShellController(), permanent: true);
+    }
+    if (!Get.isRegistered<ProfileController>()) {
+      Get.put<ProfileController>(ProfileController(), permanent: true);
+    }
     if (!Get.isRegistered<CartController>()) {
       Get.put<CartController>(
         CartController(repository: Get.find<CartRepository>()),

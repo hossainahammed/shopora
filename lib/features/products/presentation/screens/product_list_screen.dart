@@ -10,7 +10,12 @@ import '../widgets/product_card.dart';
 import '../widgets/product_search_bar.dart';
 
 class ProductListScreen extends GetView<ProductListController> {
-  const ProductListScreen({super.key});
+  const ProductListScreen({
+    super.key,
+    this.isEmbeddedInShell = false,
+  });
+
+  final bool isEmbeddedInShell;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +47,7 @@ class ProductListScreen extends GetView<ProductListController> {
             child: Obx(
               () => ProductSearchBar(
                 controller: controller.searchTextController,
+                focusNode: controller.searchFocusNode,
                 hasQuery: controller.searchQuery.value.isNotEmpty,
                 onChanged: controller.onSearchChanged,
                 onClear: controller.clearSearch,
@@ -167,11 +173,16 @@ class ProductListScreen extends GetView<ProductListController> {
                       ),
                     ),
                     SliverToBoxAdapter(
-                      child: _PaginationFooter(
-                        isLoadingMore: controller.isLoadingMore.value,
-                        loadMoreError: controller.loadMoreError.value,
-                        hasMore: controller.hasMore.value,
-                        onRetryLoadMore: controller.loadMoreProducts,
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          bottom: isEmbeddedInShell ? 104 : 0,
+                        ),
+                        child: _PaginationFooter(
+                          isLoadingMore: controller.isLoadingMore.value,
+                          loadMoreError: controller.loadMoreError.value,
+                          hasMore: controller.hasMore.value,
+                          onRetryLoadMore: controller.loadMoreProducts,
+                        ),
                       ),
                     ),
                   ],

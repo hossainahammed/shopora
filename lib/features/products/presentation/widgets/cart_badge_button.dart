@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
 
@@ -21,17 +22,7 @@ class CartBadgeButton extends StatelessWidget {
       final count = cartController.totalItemCount;
       return IconButton(
         tooltip: 'Open Cart',
-        onPressed: onPressed ??
-            () {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  const SnackBar(
-                    content: Text('Cart screen will be connected in Feature #4.'),
-                    duration: Duration(seconds: 2),
-                  ),
-                );
-            },
+        onPressed: onPressed ?? () => Get.toNamed(AppRoutes.cart),
         icon: Stack(
           clipBehavior: Clip.none,
           children: [
