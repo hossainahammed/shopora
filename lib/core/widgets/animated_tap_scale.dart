@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class AnimatedTapScale extends StatefulWidget {
   const AnimatedTapScale({
     super.key,

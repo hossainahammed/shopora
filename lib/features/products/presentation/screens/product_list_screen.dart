@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
+import '../../../../app/shell/main_shell_controller.dart';
 import '../../../../core/widgets/app_state_views.dart';
 import '../../../../core/widgets/shimmer_placeholders.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
+import '../../../profile/presentation/controllers/profile_controller.dart';
 import '../controllers/product_list_controller.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/category_chips_bar.dart';
@@ -21,6 +23,8 @@ class ProductListScreen extends GetView<ProductListController> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final profileController = Get.find<ProfileController>();
     final screenWidth = MediaQuery.sizeOf(context).width;
     const horizontalPadding = 16.0;
     const gridSpacing = 12.0;
@@ -30,12 +34,71 @@ class ProductListScreen extends GetView<ProductListController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Row(
-          children: [
-            Icon(Icons.storefront_rounded, size: 24),
-            SizedBox(width: 8),
-            Text('Shopora'),
-          ],
+        toolbarHeight: 66,
+        titleSpacing: 16,
+        title: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if (Get.isRegistered<MainShellController>()) {
+              Get.find<MainShellController>().selectTab(3);
+            }
+          },
+          child: Obx(() {
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: theme.colorScheme.outlineVariant,
+                      width: 1.2,
+                    ),
+                  ),
+                  child: CircleAvatar(
+                    backgroundColor:
+                        theme.colorScheme.primary.withValues(alpha: 0.14),
+                    child: Icon(
+                      Icons.person_rounded,
+                      size: 22,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Hi, ${profileController.firstName}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        profileController.tagline.value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          }),
         ),
         actions: const [
           ThemeToggleButton(),
@@ -46,7 +109,7 @@ class ProductListScreen extends GetView<ProductListController> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
             child: Obx(
               () => ProductSearchBar(
                 controller: controller.searchTextController,
@@ -67,7 +130,7 @@ class ProductListScreen extends GetView<ProductListController> {
                     onSelected: controller.selectCategory,
                   ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Expanded(
             child: Obx(() {
               if (controller.isLoading.value && controller.products.isEmpty) {

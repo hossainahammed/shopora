@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../../core/storage/local_storage_service.dart';
 
-/// GetX controller managing Light / Dark theme mode with SharedPreferences persistence.
 class ThemeController extends GetxController {
   ThemeController({LocalStorageService? storage}) : _storage = storage {
     final savedDark = _storage?.getBool(LocalStorageService.themeModeKey);
@@ -37,7 +36,6 @@ class ThemeController extends GetxController {
         Get.changeThemeMode(restored);
       }
     } catch (_) {
-      // Gracefully keep default light mode if platform storage isn't mocked in tests.
     }
   }
 
@@ -50,7 +48,6 @@ class ThemeController extends GetxController {
       _storage = storage;
       await storage.setBool(LocalStorageService.themeModeKey, enabled);
     } catch (_) {
-      // Non-fatal if persistence is unavailable in an isolated test environment.
     }
   }
 

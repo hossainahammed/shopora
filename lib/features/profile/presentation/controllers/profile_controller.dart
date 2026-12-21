@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 
-/// Lightweight record of a completed order for Order & Transaction History.
 class OrderRecord {
   const OrderRecord({
     required this.orderId,
@@ -15,15 +14,22 @@ class OrderRecord {
   final double totalAmount;
 }
 
-/// Manages shopper profile info, preferences, and in-session order history.
 class ProfileController extends GetxController {
   final RxString fullName = 'Alex Morgan'.obs;
   final RxString email = 'alex.morgan@shopora.app'.obs;
   final RxString shippingAddress = '221B Market Street, San Francisco, CA'.obs;
+  final RxString avatarUrl = 'https://dummyjson.com/icon/emilys/128'.obs;
+  final RxString tagline = 'Always in style'.obs;
   final RxBool notificationsEnabled = true.obs;
   final RxBool isLoggedIn = true.obs;
 
   final RxList<OrderRecord> orderHistory = <OrderRecord>[].obs;
+
+  String get firstName {
+    final trimmed = fullName.value.trim();
+    if (trimmed.isEmpty) return 'Shopper';
+    return trimmed.split(RegExp(r'\s+')).first;
+  }
 
   String get initials {
     final parts = fullName.value

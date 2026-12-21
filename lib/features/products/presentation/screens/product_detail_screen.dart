@@ -13,8 +13,6 @@ import '../controllers/product_detail_controller.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/product_image_gallery.dart';
 
-/// Displays swipeable gallery, brand, stock, rating, discounted/original price,
-/// full description, and Add to Cart action.
 class ProductDetailScreen extends GetView<ProductDetailController> {
   const ProductDetailScreen({super.key});
 

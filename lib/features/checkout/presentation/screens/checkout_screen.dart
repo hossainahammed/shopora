@@ -7,8 +7,6 @@ import '../../../cart/presentation/controllers/cart_controller.dart';
 import '../../../profile/presentation/controllers/profile_controller.dart';
 import '../widgets/order_summary_card.dart';
 
-/// Checkout Summary screen showing subtotal, fixed $5 delivery charge, total,
-/// and Place Order button that clears the cart and shows [OrderSuccessScreen].
 class CheckoutScreen extends GetView<CartController> {
   const CheckoutScreen({
     super.key,

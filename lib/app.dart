@@ -7,7 +7,6 @@ import 'app/routes/app_routes.dart';
 import 'app/theme/app_theme.dart';
 import 'app/theme/theme_controller.dart';
 
-/// Root widget configuring GetMaterialApp, routes, bindings, and persisted Light/Dark theme.
 class ShoporaApp extends StatelessWidget {
   const ShoporaApp({super.key});
 

@@ -1,4 +1,3 @@
-/// Named route identifiers for GetX navigation.
 class AppRoutes {
   AppRoutes._();
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-/// shimmer for product details screens.
 class ProductGridShimmer extends StatelessWidget {
   const ProductGridShimmer({
     super.key,
@@ -50,14 +49,14 @@ class ProductGridShimmer extends StatelessWidget {
                   padding: const EdgeInsets.all(10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                    children: const [
                       _ShimmerBox(width: double.infinity, height: 13),
-                      const SizedBox(height: 6),
-                      const _ShimmerBox(width: 96, height: 13),
-                      const Spacer(),
-                      const _ShimmerBox(width: 52, height: 11),
-                      const SizedBox(height: 6),
-                      const _ShimmerBox(width: 74, height: 15),
+                      SizedBox(height: 6),
+                      _ShimmerBox(width: 96, height: 13),
+                      Spacer(),
+                      _ShimmerBox(width: 52, height: 11),
+                      SizedBox(height: 6),
+                      _ShimmerBox(width: 74, height: 15),
                     ],
                   ),
                 ),
@@ -81,24 +80,48 @@ class CategoryChipsShimmer extends StatelessWidget {
     final highlightColor =
         isDark ? const Color(0xFF334155) : const Color(0xFFF8FAFC);
 
-    return SizedBox(
-      height: 42,
-      child: Shimmer.fromColors(
-        baseColor: baseColor,
-        highlightColor: highlightColor,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: 6,
-          separatorBuilder: (_, _) => const SizedBox(width: 8),
-          itemBuilder: (_, index) => _ShimmerBox(
-            width: index == 0 ? 58 : 88,
-            height: 36,
-            radius: 20,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+          child: Shimmer.fromColors(
+            baseColor: baseColor,
+            highlightColor: highlightColor,
+            child: const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _ShimmerBox(width: 140, height: 16),
+                _ShimmerBox(width: 46, height: 13),
+              ],
+            ),
           ),
         ),
-      ),
+        SizedBox(
+          height: 80,
+          child: Shimmer.fromColors(
+            baseColor: baseColor,
+            highlightColor: highlightColor,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: 6,
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              itemBuilder: (_, _) => const SizedBox(
+                width: 64,
+                child: Column(
+                  children: [
+                    _ShimmerBox(width: 52, height: 52, radius: 26),
+                    SizedBox(height: 6),
+                    _ShimmerBox(width: 44, height: 10, radius: 6),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -127,11 +150,11 @@ class ProductDetailShimmer extends StatelessWidget {
               width: double.infinity,
               color: baseColor,
             ),
-            Padding(
-              padding: const EdgeInsets.all(18),
+            const Padding(
+              padding: EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Row(
                     children: [
                       _ShimmerBox(width: 82, height: 24, radius: 8),

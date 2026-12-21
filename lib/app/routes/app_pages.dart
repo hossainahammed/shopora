@@ -8,7 +8,6 @@ import '../../features/products/presentation/screens/product_detail_screen.dart'
 import '../shell/main_shell_screen.dart';
 import 'app_routes.dart';
 
-/// GetX route definitions connecting named routes to feature screens.
 class AppPages {
   AppPages._();
 

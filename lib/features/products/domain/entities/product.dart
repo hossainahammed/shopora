@@ -27,14 +27,12 @@ class Product {
 
   bool get hasDiscount => discountPercentage > 0;
 
-  /// Effective price after applying [discountPercentage], rounded to 2 decimals.
   double get discountedPrice {
     if (!hasDiscount) return price;
     final raw = price * (1 - discountPercentage / 100);
     return double.parse(raw.toStringAsFixed(2));
   }
 
-  /// Gallery image list guaranteed to contain at least the thumbnail if available.
   List<String> get galleryImages {
     if (images.isNotEmpty) return images;
     if (thumbnail.isNotEmpty) return [thumbnail];

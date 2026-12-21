@@ -1,4 +1,3 @@
-/// Application-level constants for pagination, search debounce, and checkout fees.
 class AppConstants {
   AppConstants._();
 

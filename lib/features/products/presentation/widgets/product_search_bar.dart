@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Search bar widget connected to 400ms debounced search with a clear action.
 class ProductSearchBar extends StatelessWidget {
   const ProductSearchBar({
     super.key,

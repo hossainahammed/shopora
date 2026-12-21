@@ -5,7 +5,6 @@ import '../../../../app/routes/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
 
-/// App bar cart icon with a reactive item count badge.
 class CartBadgeButton extends StatelessWidget {
   const CartBadgeButton({
     super.key,

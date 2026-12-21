@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-/// Cached network image with a theme-aware shimmer loading placeholder and error fallback.
 class AppCachedImage extends StatelessWidget {
   const AppCachedImage({
     super.key,

@@ -1,7 +1,6 @@
 import '../../../products/data/models/product_model.dart';
 import '../../domain/entities/cart_item.dart';
 
-/// Data model for [CartItem] with JSON serialization for local persistence.
 class CartItemModel extends CartItem {
   const CartItemModel({
     required super.product,

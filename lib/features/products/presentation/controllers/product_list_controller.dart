@@ -8,7 +8,6 @@ import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
 
-
 class ProductListController extends GetxController {
   ProductListController({required ProductRepository repository})
       : _repository = repository;

@@ -1,4 +1,3 @@
-/// Formats USD prices consistently with a leading `$` sign.
 class CurrencyFormatter {
   CurrencyFormatter._();
 

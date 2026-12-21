@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
+import '../../../../app/theme/app_colors.dart';
+import '../../../../core/utils/app_notifier.dart';
 import '../../../../core/widgets/app_state_views.dart';
+import '../../../favorites/presentation/controllers/favorites_controller.dart';
 import '../controllers/cart_controller.dart';
 import '../widgets/cart_item_tile.dart';
 import '../widgets/cart_summary_bar.dart';
 
-/// Displays cart items with quantity +/- buttons, remove action, line totals, and grand total.
 class CartScreen extends GetView<CartController> {
   const CartScreen({
     super.key,
@@ -22,6 +24,7 @@ class CartScreen extends GetView<CartController> {
 
   @override
   Widget build(BuildContext context) {
+    final favoritesController = Get.find<FavoritesController>();
     final bottomClearance = isEmbeddedInShell ? 104.0 : 0.0;
 
     return Scaffold(
@@ -57,15 +60,33 @@ class CartScreen extends GetView<CartController> {
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final item = controller.items[index];
-                  return CartItemTile(
-                    item: item,
-                    onIncrement: () =>
-                        controller.incrementQuantity(item.product.id),
-                    onDecrement: () =>
-                        controller.decrementQuantity(item.product.id),
-                    onRemove: () =>
-                        controller.removeFromCart(item.product.id),
-                  );
+                  return Obx(() {
+                    final isFav =
+                        favoritesController.isFavorite(item.product.id);
+                    return CartItemTile(
+                      item: item,
+                      isFavorite: isFav,
+                      onToggleFavorite: () async {
+                        final added = await favoritesController
+                            .toggleFavorite(item.product);
+                        AppNotifier.showTopSnackBar(
+                          message: added
+                              ? '${item.product.title} saved to favourites'
+                              : '${item.product.title} removed from favourites',
+                          icon: added
+                              ? Icons.favorite_rounded
+                              : Icons.favorite_border_rounded,
+                          iconColor: added ? AppColors.accent : null,
+                        );
+                      },
+                      onIncrement: () =>
+                          controller.incrementQuantity(item.product.id),
+                      onDecrement: () =>
+                          controller.decrementQuantity(item.product.id),
+                      onRemove: () =>
+                          controller.removeFromCart(item.product.id),
+                    );
+                  });
                 },
               ),
             ),

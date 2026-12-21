@@ -1,6 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Thin wrapper around [SharedPreferences] for typed local key-value storage.
 class LocalStorageService {
   LocalStorageService(this._prefs);
 
@@ -8,6 +7,7 @@ class LocalStorageService {
 
   static const String themeModeKey = 'shopora_is_dark_mode';
   static const String cartItemsKey = 'shopora_cart_items';
+  static const String favoritesKey = 'shopora_favorite_products';
 
   static Future<LocalStorageService> init() async {
     final prefs = await SharedPreferences.getInstance();

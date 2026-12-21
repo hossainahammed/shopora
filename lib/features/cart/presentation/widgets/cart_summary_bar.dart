@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/utils/currency_formatter.dart';
 
-/// Sticky bottom bar on [CartScreen] showing subtotal, delivery charge,
-/// grand total, and Proceed to Checkout CTA.
 class CartSummaryBar extends StatelessWidget {
   const CartSummaryBar({
     super.key,

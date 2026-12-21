@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/app_cached_image.dart';
 import '../../domain/entities/cart_item.dart';
 
-/// Displays a cart line item with quantity +/- stepper, remove button, and line total.
 class CartItemTile extends StatelessWidget {
   const CartItemTile({
     super.key,
     required this.item,
+    required this.isFavorite,
+    required this.onToggleFavorite,
     required this.onIncrement,
     required this.onDecrement,
     required this.onRemove,
   });
 
   final CartItem item;
+  final bool isFavorite;
+  final VoidCallback onToggleFavorite;
   final VoidCallback onIncrement;
   final VoidCallback onDecrement;
   final VoidCallback onRemove;
@@ -55,6 +59,39 @@ class CartItemTile extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 4),
+                      IconButton(
+                        tooltip: isFavorite
+                            ? 'Remove from favourites'
+                            : 'Save to favourites',
+                        onPressed: onToggleFavorite,
+                        visualDensity: VisualDensity.compact,
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(
+                          minWidth: 32,
+                          minHeight: 32,
+                        ),
+                        icon: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          transitionBuilder: (child, animation) =>
+                              ScaleTransition(
+                            scale: CurvedAnimation(
+                              parent: animation,
+                              curve: Curves.easeOutBack,
+                            ),
+                            child: child,
+                          ),
+                          child: Icon(
+                            isFavorite
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_border_rounded,
+                            key: ValueKey<bool>(isFavorite),
+                            size: 20,
+                            color: isFavorite
+                                ? AppColors.accent
+                                : theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
                       IconButton(
                         tooltip: 'Remove item',
                         onPressed: onRemove,

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
 
-/// Delays callback execution until [duration] has elapsed since the last call.
 class Debouncer {
   Debouncer({required this.duration});
 

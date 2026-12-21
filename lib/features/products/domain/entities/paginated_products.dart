@@ -1,6 +1,5 @@
 import 'product.dart';
 
-
 class PaginatedProducts {
   const PaginatedProducts({
     required this.products,

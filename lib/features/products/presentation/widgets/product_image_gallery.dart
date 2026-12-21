@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/app_cached_image.dart';
 
-/// Swipeable product image gallery with dot indicators and page counter.
 class ProductImageGallery extends StatelessWidget {
   const ProductImageGallery({
     super.key,

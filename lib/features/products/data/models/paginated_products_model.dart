@@ -1,7 +1,6 @@
 import '../../domain/entities/paginated_products.dart';
 import 'product_model.dart';
 
-/// Data model for paginated product API responses.
 class PaginatedProductsModel extends PaginatedProducts {
   const PaginatedProductsModel({
     required super.products,

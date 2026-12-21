@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Reusable state views for loading, empty, error (with retry), and no-internet.
 class AppStateView extends StatelessWidget {
   const AppStateView({
     super.key,

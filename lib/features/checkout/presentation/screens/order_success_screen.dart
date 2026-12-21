@@ -6,7 +6,6 @@ import '../../../../app/shell/main_shell_controller.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/utils/currency_formatter.dart';
 
-/// Confirmation screen shown after placing an order and clearing the cart.
 class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key});
 

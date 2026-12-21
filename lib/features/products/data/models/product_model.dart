@@ -1,6 +1,5 @@
 import '../../domain/entities/product.dart';
 
-/// Data model for [Product] with JSON serialization for API and local persistence.
 class ProductModel extends Product {
   const ProductModel({
     required super.id,

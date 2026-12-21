@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'animated_tap_scale.dart';
 
-
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({
     super.key,
@@ -46,7 +45,6 @@ class BottomNavBar extends StatelessWidget {
           clipBehavior: Clip.none,
           alignment: Alignment.bottomCenter,
           children: [
-            // Organic curved wave bar background
             Positioned(
               left: 0,
               right: 0,
@@ -65,7 +63,6 @@ class BottomNavBar extends StatelessWidget {
               ),
             ),
 
-            // 4 navigation tabs (2 left, 2 right)
             Positioned(
               left: 8,
               right: 8,
@@ -119,7 +116,6 @@ class BottomNavBar extends StatelessWidget {
               ),
             ),
 
-            // Elevated central circular gradient Search button
             Positioned(
               top: 2,
               child: AnimatedTapScale(
@@ -295,11 +291,8 @@ class _CurvedWaveNavPainter extends CustomPainter {
 
     final path = Path()
       ..moveTo(0, sideTopY + cornerRadius)
-      // Left upper shoulder curve
       ..quadraticBezierTo(0, sideTopY, cornerRadius, sideTopY - 4)
-      // Rise gently toward left wave crest
       ..cubicTo(w * 0.18, sideTopY - 10, w * 0.24, peakY, w * 0.32, peakY)
-      // Smooth glide down into the center button cradle
       ..cubicTo(
         w * 0.40,
         peakY,
@@ -308,9 +301,7 @@ class _CurvedWaveNavPainter extends CustomPainter {
         centerX,
         cradleDepth,
       )
-      // Symmetrical glide up to the right wave crest
       ..cubicTo(centerX + 42, cradleDepth, w * 0.60, peakY, w * 0.68, peakY)
-      // Slope smoothly toward right shoulder
       ..cubicTo(
         w * 0.76,
         peakY,
@@ -319,17 +310,13 @@ class _CurvedWaveNavPainter extends CustomPainter {
         w - cornerRadius,
         sideTopY - 4,
       )
-      // Right upper shoulder curve
       ..quadraticBezierTo(w, sideTopY, w, sideTopY + cornerRadius)
-      // Right edge and rounded bottom-right corner
       ..lineTo(w, h - cornerRadius)
       ..quadraticBezierTo(w, h, w - cornerRadius, h)
-      // Bottom edge and rounded bottom-left corner
       ..lineTo(cornerRadius, h)
       ..quadraticBezierTo(0, h, 0, h - cornerRadius)
       ..close();
 
-    // Soft floating drop shadow
     canvas.drawShadow(path, shadowColor, 14, true);
 
     final fillPaint = Paint()

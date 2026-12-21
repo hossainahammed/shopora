@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/theme_controller.dart';
 import '../../../../core/utils/app_notifier.dart';
 import '../../../../core/utils/currency_formatter.dart';
+import '../../../../core/widgets/app_cached_image.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
+import '../../../favorites/presentation/controllers/favorites_controller.dart';
 import '../controllers/profile_controller.dart';
 
-                        
 class ProfileScreen extends GetView<ProfileController> {
   const ProfileScreen({
     super.key,
@@ -21,6 +23,7 @@ class ProfileScreen extends GetView<ProfileController> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cartController = Get.find<CartController>();
+    final favoritesController = Get.find<FavoritesController>();
     final themeController = Get.find<ThemeController>();
     final bottomClearance = isEmbeddedInShell ? 116.0 : 24.0;
 
@@ -30,21 +33,25 @@ class ProfileScreen extends GetView<ProfileController> {
         title: const Text('Profile'),
       ),
       body: Obx(() {
+        final favCount = favoritesController.favorites.length;
+
         return ListView(
           padding: EdgeInsets.fromLTRB(16, 16, 16, bottomClearance),
           children: [
             _ProfileHeaderCard(
               fullName: controller.fullName.value,
               email: controller.email.value,
+              avatarUrl: controller.avatarUrl.value,
               initials: controller.initials,
               isLoggedIn: controller.isLoggedIn.value,
               cartCount: cartController.totalItemCount,
+              favCount: favCount,
               orderCount: controller.orderHistory.length,
               onEditTap: () => _showEditProfileSheet(context),
               onSignInTap: controller.signInDemo,
             ),
             const SizedBox(height: 20),
-            _SectionLabel(title: 'Account'),
+            const _SectionLabel(title: 'Account'),
             const SizedBox(height: 8),
             Card(
               clipBehavior: Clip.antiAlias,
@@ -55,6 +62,16 @@ class ProfileScreen extends GetView<ProfileController> {
                     title: 'Profile Settings',
                     subtitle: 'Update name, email & delivery details',
                     onTap: () => _showEditProfileSheet(context),
+                  ),
+                  const Divider(height: 1, indent: 56),
+                  _ProfileMenuTile(
+                    icon: Icons.favorite_outline_rounded,
+                    iconColor: AppColors.accent,
+                    title: 'Saved Favourites',
+                    subtitle: favCount == 0
+                        ? 'No favourite items saved yet'
+                        : '$favCount saved ${favCount == 1 ? 'item' : 'items'}',
+                    onTap: () => _showFavoritesSheet(context),
                   ),
                   const Divider(height: 1, indent: 56),
                   _ProfileMenuTile(
@@ -83,7 +100,7 @@ class ProfileScreen extends GetView<ProfileController> {
               ),
             ),
             const SizedBox(height: 20),
-            _SectionLabel(title: 'Preferences'),
+            const _SectionLabel(title: 'Preferences'),
             const SizedBox(height: 8),
             Card(
               clipBehavior: Clip.antiAlias,
@@ -174,6 +191,126 @@ class ProfileScreen extends GetView<ProfileController> {
           ],
         );
       }),
+    );
+  }
+
+  void _showFavoritesSheet(BuildContext context) {
+    final theme = Theme.of(context);
+    final favoritesController = Get.find<FavoritesController>();
+
+    AppNotifier.showTopSheet<void>(
+      context: context,
+      builder: (sheetContext) {
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+          child: Obx(() {
+            final saved = favoritesController.favorites;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Saved Favourites',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(sheetContext).pop(),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                if (saved.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Center(
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.favorite_border_rounded,
+                            size: 44,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            'No favourites yet',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Tap the heart icon on any product or cart item to save it here.',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else
+                  Flexible(
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: saved.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (_, index) {
+                        final product = saved[index];
+                        return Card(
+                          child: ListTile(
+                            onTap: () {
+                              Navigator.of(sheetContext).pop();
+                              Get.toNamed(
+                                AppRoutes.productDetail,
+                                arguments: product,
+                              );
+                            },
+                            leading: AppCachedImage(
+                              imageUrl: product.thumbnail,
+                              width: 48,
+                              height: 48,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            title: Text(
+                              product.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            subtitle: Text(
+                              CurrencyFormatter.format(product.discountedPrice),
+                              style: TextStyle(
+                                color: theme.colorScheme.primary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            trailing: IconButton(
+                              tooltip: 'Remove favourite',
+                              onPressed: () => favoritesController
+                                  .removeFavorite(product.id),
+                              icon: const Icon(
+                                Icons.favorite_rounded,
+                                color: AppColors.accent,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+              ],
+            );
+          }),
+        );
+      },
     );
   }
 
@@ -437,9 +574,11 @@ class _ProfileHeaderCard extends StatelessWidget {
   const _ProfileHeaderCard({
     required this.fullName,
     required this.email,
+    required this.avatarUrl,
     required this.initials,
     required this.isLoggedIn,
     required this.cartCount,
+    required this.favCount,
     required this.orderCount,
     required this.onEditTap,
     required this.onSignInTap,
@@ -447,9 +586,11 @@ class _ProfileHeaderCard extends StatelessWidget {
 
   final String fullName;
   final String email;
+  final String avatarUrl;
   final String initials;
   final bool isLoggedIn;
   final int cartCount;
+  final int favCount;
   final int orderCount;
   final VoidCallback onEditTap;
   final VoidCallback onSignInTap;
@@ -479,12 +620,10 @@ class _ProfileHeaderCard extends StatelessWidget {
                   ),
                   child: CircleAvatar(
                     backgroundColor: theme.cardTheme.color,
-                    child: Text(
-                      initials,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: const Color(0xFFFF555B),
-                      ),
+                    child: const Icon(
+                      Icons.person_rounded,
+                      size: 32,
+                      color: Color(0xFFFF555B),
                     ),
                   ),
                 ),
@@ -542,8 +681,8 @@ class _ProfileHeaderCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: _ProfileStat(
-                    label: 'Orders',
-                    value: '$orderCount',
+                    label: 'Favourites',
+                    value: '$favCount',
                   ),
                 ),
                 Container(
@@ -553,8 +692,8 @@ class _ProfileHeaderCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: _ProfileStat(
-                    label: 'Status',
-                    value: isLoggedIn ? 'Active' : 'Guest',
+                    label: 'Orders',
+                    value: '$orderCount',
                   ),
                 ),
               ],

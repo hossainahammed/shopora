@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../cart/domain/entities/cart_item.dart';
 
-/// Displays itemized order summary, subtotal, fixed $5 delivery charge, and total.
 class OrderSummaryCard extends StatelessWidget {
   const OrderSummaryCard({
     super.key,

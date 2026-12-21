@@ -4,7 +4,6 @@ import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../controllers/product_detail_controller.dart';
 
-/// GetX route binding that provides [ProductDetailController] per detail page.
 class ProductDetailBinding extends Bindings {
   @override
   void dependencies() {

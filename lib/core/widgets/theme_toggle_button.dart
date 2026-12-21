@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../../app/theme/theme_controller.dart';
 
-/// AppBar button that smoothly animates between Sun and Moon icons on theme toggle.
 class ThemeToggleButton extends StatelessWidget {
   const ThemeToggleButton({super.key});
 

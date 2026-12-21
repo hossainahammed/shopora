@@ -5,8 +5,6 @@ import '../../../../core/error/exceptions.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
 
-/// GetX controller for [ProductDetailScreen].
-/// Displays the passed product immediately and fetches fresh details via [ProductRepository.getProductById].
 class ProductDetailController extends GetxController {
   ProductDetailController({
     required ProductRepository repository,

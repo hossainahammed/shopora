@@ -79,7 +79,6 @@ class AppNotifier {
     );
   }
 
-  /// Displays a rich popup sheet that slides down smoothly from the top edge.
   static Future<T?> showTopSheet<T>({
     required BuildContext context,
     required WidgetBuilder builder,
@@ -155,7 +154,6 @@ class AppNotifier {
     );
   }
 
-  /// Displays an alert/confirmation dialog sliding smoothly down from the top.
   static Future<T?> showTopDialog<T>({
     required BuildContext context,
     required String title,

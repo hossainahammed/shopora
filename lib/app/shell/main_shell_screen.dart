@@ -10,8 +10,6 @@ import '../../features/products/presentation/screens/product_list_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import 'main_shell_controller.dart';
 
-/// Root navigation shell hosting Home, Cart, Checkout, and Profile
-/// behind the floating curved wave bottom navigation bar.
 class MainShellScreen extends GetView<MainShellController> {
   const MainShellScreen({super.key});
 

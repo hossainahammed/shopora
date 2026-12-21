@@ -1,6 +1,5 @@
 import '../../domain/entities/category.dart';
 
-/// Data model for [ProductCategory] supporting both DummyJSON object and string formats.
 class CategoryModel extends ProductCategory {
   const CategoryModel({
     required super.slug,

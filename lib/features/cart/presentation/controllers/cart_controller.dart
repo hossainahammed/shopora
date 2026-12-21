@@ -5,7 +5,6 @@ import '../../../products/domain/entities/product.dart';
 import '../../domain/entities/cart_item.dart';
 import '../../domain/repositories/cart_repository.dart';
 
-
 class CartController extends GetxController {
   CartController({required CartRepository repository})
       : _repository = repository;

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Application Light & Dark Material 3 theme definitions.
 class AppTheme {
   AppTheme._();
 
