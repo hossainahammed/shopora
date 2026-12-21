@@ -172,7 +172,7 @@ class ProfileScreen extends GetView<ProfileController> {
                 title: controller.isLoggedIn.value ? 'Logout' : 'Sign In',
                 subtitle: controller.isLoggedIn.value
                     ? 'Sign out of your Shopora account'
-                    : 'Sign back in as Alex Morgan',
+                    : 'Sign back in as Hossain',
                 showChevron: false,
                 onTap: () {
                   if (controller.isLoggedIn.value) {
@@ -180,7 +180,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   } else {
                     controller.signInDemo();
                     AppNotifier.showTopSnackBar(
-                      message: 'Signed in as Alex Morgan',
+                      message: 'Signed in as Hossain',
                       icon: Icons.login_rounded,
                     );
                   }

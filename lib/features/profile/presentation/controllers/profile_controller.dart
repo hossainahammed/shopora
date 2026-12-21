@@ -15,8 +15,8 @@ class OrderRecord {
 }
 
 class ProfileController extends GetxController {
-  final RxString fullName = 'Alex Morgan'.obs;
-  final RxString email = 'alex.morgan@shopora.app'.obs;
+  final RxString fullName = 'Hossain'.obs;
+  final RxString email = 'hossainahammed627@gmail.com'.obs;
   final RxString shippingAddress = '221B Market Street, San Francisco, CA'.obs;
   final RxString avatarUrl = 'https://dummyjson.com/icon/emilys/128'.obs;
   final RxString tagline = 'Always in style'.obs;
@@ -80,7 +80,7 @@ class ProfileController extends GetxController {
 
   void signInDemo() {
     isLoggedIn.value = true;
-    fullName.value = 'Alex Morgan';
-    email.value = 'alex.morgan@shopora.app';
+    fullName.value = 'Hossain';
+    email.value = 'hossainahammed627@gmail.com';
   }
 }

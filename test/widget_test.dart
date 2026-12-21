@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shopora/app.dart';
+import 'package:shopora/app/routes/app_routes.dart';
 import 'package:shopora/features/products/domain/entities/category.dart';
 import 'package:shopora/features/products/domain/entities/paginated_products.dart';
 import 'package:shopora/features/products/domain/entities/product.dart';
@@ -67,12 +68,25 @@ void main() {
 
   tearDown(Get.reset);
 
-  testWidgets('Home screen renders profile greeting, search bar, and categories',
+  testWidgets('Splash screen shows Shopora centered and navigates to Home',
       (WidgetTester tester) async {
     await tester.pumpWidget(const ShoporaApp());
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Shopora'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 1700));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Hi, Hossain'), findsOneWidget);
+  });
+
+  testWidgets('Home screen renders profile greeting, search bar, and categories',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const ShoporaApp(initialRoute: AppRoutes.home));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('Hi, Alex'), findsOneWidget);
+    expect(find.text('Hi, Hossain'), findsOneWidget);
     expect(find.text('Search products...'), findsOneWidget);
     expect(find.text('Shop by Categories'), findsOneWidget);
     expect(find.text('Latest arrivals'), findsOneWidget);
