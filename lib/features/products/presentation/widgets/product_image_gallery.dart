@@ -40,12 +40,18 @@ class ProductImageGallery extends StatelessWidget {
                     itemCount: images.length,
                     onPageChanged: onPageChanged,
                     itemBuilder: (context, index) {
+                      final imageWidget = AppCachedImage(
+                        imageUrl: images[index],
+                        fit: BoxFit.contain,
+                      );
                       return Padding(
                         padding: const EdgeInsets.all(16),
-                        child: AppCachedImage(
-                          imageUrl: images[index],
-                          fit: BoxFit.contain,
-                        ),
+                        child: index == 0
+                            ? Hero(
+                                tag: 'product-hero-$productId',
+                                child: imageWidget,
+                              )
+                            : imageWidget,
                       );
                     },
                   ),

@@ -33,6 +33,8 @@ class AppPages {
     GetPage<void>(
       name: AppRoutes.orderSuccess,
       page: () => const OrderSuccessScreen(),
+      transition: Transition.fadeIn,
+      transitionDuration: const Duration(milliseconds: 300),
     ),
   ];
 }

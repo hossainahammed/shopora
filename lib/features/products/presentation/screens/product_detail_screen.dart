@@ -3,8 +3,10 @@ import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../core/utils/app_notifier.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/app_state_views.dart';
+import '../../../../core/widgets/shimmer_placeholders.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
 import '../../domain/entities/product.dart';
 import '../controllers/product_detail_controller.dart';
@@ -32,7 +34,7 @@ class ProductDetailScreen extends GetView<ProductDetailController> {
         final product = controller.product.value;
 
         if (controller.isLoading.value && product == null) {
-          return const Center(child: CircularProgressIndicator());
+          return const ProductDetailShimmer();
         }
 
         if (controller.isNoInternet.value && product == null) {
@@ -312,19 +314,12 @@ class _BottomAddToCartBar extends StatelessWidget {
                   onPressed: product.isInStock
                       ? () async {
                           await cartController.addToCart(product);
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              SnackBar(
-                                content: Text('${product.title} added to cart'),
-                                duration: const Duration(seconds: 2),
-                                action: SnackBarAction(
-                                  label: 'View Cart',
-                                  onPressed: () => Get.toNamed(AppRoutes.cart),
-                                ),
-                              ),
-                            );
+                          AppNotifier.showTopSnackBar(
+                            message: '${product.title} added to cart',
+                            icon: Icons.shopping_bag_outlined,
+                            actionLabel: 'View Cart',
+                            onAction: () => Get.toNamed(AppRoutes.cart),
+                          );
                         }
                       : null,
                   icon: const Icon(Icons.add_shopping_cart_rounded),

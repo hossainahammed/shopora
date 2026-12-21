@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/utils/currency_formatter.dart';
+import '../../../../core/widgets/animated_tap_scale.dart';
 import '../../../../core/widgets/app_cached_image.dart';
 import '../../domain/entities/product.dart';
 
@@ -20,26 +21,31 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              flex: 11,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Container(
-                    color: theme.colorScheme.surfaceContainerHighest
-                        .withValues(alpha: 0.45),
-                    child: AppCachedImage(
-                      imageUrl: product.thumbnail,
-                      fit: BoxFit.cover,
+    return AnimatedTapScale(
+      pressedScale: 0.97,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 11,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Container(
+                      color: theme.colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.45),
+                      child: Hero(
+                        tag: 'product-hero-${product.id}',
+                        child: AppCachedImage(
+                          imageUrl: product.thumbnail,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
-                  ),
                   if (product.hasDiscount)
                     Positioned(
                       top: 8,
@@ -140,6 +146,7 @@ class ProductCard extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

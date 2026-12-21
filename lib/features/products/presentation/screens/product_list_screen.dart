@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 
 import '../../../../app/routes/app_routes.dart';
 import '../../../../core/widgets/app_state_views.dart';
+import '../../../../core/widgets/shimmer_placeholders.dart';
+import '../../../../core/widgets/theme_toggle_button.dart';
 import '../controllers/product_list_controller.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/category_chips_bar.dart';
@@ -36,6 +38,7 @@ class ProductListScreen extends GetView<ProductListController> {
           ],
         ),
         actions: const [
+          ThemeToggleButton(),
           CartBadgeButton(),
           SizedBox(width: 4),
         ],
@@ -55,18 +58,22 @@ class ProductListScreen extends GetView<ProductListController> {
             ),
           ),
           Obx(
-            () => CategoryChipsBar(
-              categories: controller.categories.toList(),
-              selectedCategory: controller.selectedCategory.value,
-              onSelected: controller.selectCategory,
-            ),
+            () => controller.isLoadingCategories.value &&
+                    controller.categories.length <= 1
+                ? const CategoryChipsShimmer()
+                : CategoryChipsBar(
+                    categories: controller.categories.toList(),
+                    selectedCategory: controller.selectedCategory.value,
+                    onSelected: controller.selectCategory,
+                  ),
           ),
           const SizedBox(height: 10),
           Expanded(
             child: Obx(() {
               if (controller.isLoading.value && controller.products.isEmpty) {
-                return const Center(
-                  child: CircularProgressIndicator(),
+                return ProductGridShimmer(
+                  childAspectRatio: childAspectRatio,
+                  bottomPadding: isEmbeddedInShell ? 112 : 16,
                 );
               }
 

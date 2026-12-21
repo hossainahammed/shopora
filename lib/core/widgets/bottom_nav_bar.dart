@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'animated_tap_scale.dart';
+
 
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({
@@ -120,39 +122,42 @@ class BottomNavBar extends StatelessWidget {
             // Elevated central circular gradient Search button
             Positioned(
               top: 2,
-              child: Container(
-                width: 64,
-                height: 64,
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: barSurface,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: isDark
-                          ? Colors.black.withValues(alpha: 0.45)
-                          : const Color(0xFF0F172A).withValues(alpha: 0.13),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Material(
-                  color: Colors.transparent,
-                  shape: const CircleBorder(),
-                  child: InkWell(
-                    onTap: onSearchTap,
-                    customBorder: const CircleBorder(),
-                    child: Ink(
-                      decoration: const BoxDecoration(
-                        gradient: _accentGradient,
-                        shape: BoxShape.circle,
+              child: AnimatedTapScale(
+                pressedScale: 0.92,
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: barSurface,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: isDark
+                            ? Colors.black.withValues(alpha: 0.45)
+                            : const Color(0xFF0F172A).withValues(alpha: 0.13),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
                       ),
-                      child: const Center(
-                        child: Icon(
-                          Icons.search_rounded,
-                          color: Colors.white,
-                          size: 26,
+                    ],
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      onTap: onSearchTap,
+                      customBorder: const CircleBorder(),
+                      child: Ink(
+                        decoration: const BoxDecoration(
+                          gradient: _accentGradient,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Center(
+                          child: Icon(
+                            Icons.search_rounded,
+                            color: Colors.white,
+                            size: 26,
+                          ),
                         ),
                       ),
                     ),
@@ -207,35 +212,47 @@ class _NavTabItem extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               iconWidget,
-              if (badgeCount > 0)
-                Positioned(
-                  right: -8,
-                  top: -5,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4.5,
-                      vertical: 1,
+              Positioned(
+                right: -8,
+                top: -5,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 240),
+                  transitionBuilder: (child, animation) => ScaleTransition(
+                    scale: CurvedAnimation(
+                      parent: animation,
+                      curve: Curves.easeOutBack,
                     ),
-                    constraints: const BoxConstraints(
-                      minWidth: 16,
-                      minHeight: 16,
-                    ),
-                    decoration: BoxDecoration(
-                      color: BottomNavBar._activeLabelColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      badgeCount > 99 ? '99+' : '$badgeCount',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w700,
-                        height: 1.1,
-                      ),
-                    ),
+                    child: child,
                   ),
+                  child: badgeCount > 0
+                      ? Container(
+                          key: ValueKey<int>(badgeCount),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 4.5,
+                            vertical: 1,
+                          ),
+                          constraints: const BoxConstraints(
+                            minWidth: 16,
+                            minHeight: 16,
+                          ),
+                          decoration: BoxDecoration(
+                            color: BottomNavBar._activeLabelColor,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            badgeCount > 99 ? '99+' : '$badgeCount',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w700,
+                              height: 1.1,
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(key: ValueKey<int>(0)),
                 ),
+              ),
             ],
           ),
           const SizedBox(height: 3),

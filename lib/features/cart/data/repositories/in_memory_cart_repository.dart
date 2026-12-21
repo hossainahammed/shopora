@@ -1,7 +1,7 @@
 import '../../domain/entities/cart_item.dart';
 import '../../domain/repositories/cart_repository.dart';
 
-/// In-memory cart repository used during Stage 1 before SharedPreferences integration in Stage 3.
+
 class InMemoryCartRepository implements CartRepository {
   List<CartItem> _items = const [];
 

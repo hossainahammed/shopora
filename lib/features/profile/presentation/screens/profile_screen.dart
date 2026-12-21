@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/theme_controller.dart';
+import '../../../../core/utils/app_notifier.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../cart/presentation/controllers/cart_controller.dart';
 import '../controllers/profile_controller.dart';
@@ -19,6 +21,7 @@ class ProfileScreen extends GetView<ProfileController> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cartController = Get.find<CartController>();
+    final themeController = Get.find<ThemeController>();
     final bottomClearance = isEmbeddedInShell ? 116.0 : 24.0;
 
     return Scaffold(
@@ -88,7 +91,9 @@ class ProfileScreen extends GetView<ProfileController> {
                 children: [
                   SwitchListTile(
                     secondary: _MenuIconBox(
-                      icon: Icons.dark_mode_outlined,
+                      icon: themeController.isDarkMode
+                          ? Icons.dark_mode_rounded
+                          : Icons.light_mode_outlined,
                       color: theme.colorScheme.primary,
                     ),
                     title: const Text(
@@ -96,24 +101,15 @@ class ProfileScreen extends GetView<ProfileController> {
                       style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
                     ),
                     subtitle: Text(
-                      'Theme mode persistence will be enabled in Stage 2',
+                      themeController.isDarkMode
+                          ? 'Dark theme enabled (saved automatically)'
+                          : 'Light theme enabled (saved automatically)',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    value: theme.brightness == Brightness.dark,
-                    onChanged: (_) {
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Persisted Light/Dark theme will be wired in Stage 2.',
-                            ),
-                            duration: Duration(seconds: 2),
-                          ),
-                        );
-                    },
+                    value: themeController.isDarkMode,
+                    onChanged: themeController.setDarkMode,
                   ),
                   const Divider(height: 1, indent: 56),
                   SwitchListTile(
@@ -167,14 +163,10 @@ class ProfileScreen extends GetView<ProfileController> {
                     _showLogoutConfirmation(context);
                   } else {
                     controller.signInDemo();
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        const SnackBar(
-                          content: Text('Signed in as Alex Morgan'),
-                          duration: Duration(seconds: 2),
-                        ),
-                      );
+                    AppNotifier.showTopSnackBar(
+                      message: 'Signed in as Alex Morgan',
+                      icon: Icons.login_rounded,
+                    );
                   }
                 },
               ),
@@ -192,30 +184,37 @@ class ProfileScreen extends GetView<ProfileController> {
     final addressController =
         TextEditingController(text: controller.shippingAddress.value);
 
-    showModalBottomSheet<void>(
+    AppNotifier.showTopSheet<void>(
       context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
       builder: (sheetContext) {
         return Padding(
           padding: EdgeInsets.fromLTRB(
             20,
-            4,
+            16,
             20,
-            MediaQuery.viewInsetsOf(sheetContext).bottom + 24,
+            MediaQuery.viewInsetsOf(sheetContext).bottom + 14,
           ),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Profile Settings',
-                  style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Profile Settings',
+                      style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(sheetContext).pop(),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 TextField(
                   controller: nameController,
                   decoration: const InputDecoration(
@@ -241,7 +240,7 @@ class ProfileScreen extends GetView<ProfileController> {
                     prefixIcon: Icon(Icons.location_on_outlined),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -252,14 +251,9 @@ class ProfileScreen extends GetView<ProfileController> {
                         address: addressController.text,
                       );
                       Navigator.of(sheetContext).pop();
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          const SnackBar(
-                            content: Text('Profile updated'),
-                            duration: Duration(seconds: 2),
-                          ),
-                        );
+                      AppNotifier.showTopSnackBar(
+                        message: 'Profile updated successfully',
+                      );
                     },
                     child: const Text('Save Changes'),
                   ),
@@ -279,93 +273,99 @@ class ProfileScreen extends GetView<ProfileController> {
   void _showOrderHistorySheet(BuildContext context) {
     final theme = Theme.of(context);
 
-    showModalBottomSheet<void>(
+    AppNotifier.showTopSheet<void>(
       context: context,
-      showDragHandle: true,
       builder: (sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Order & Transaction History',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Order & Transaction History',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                if (controller.orderHistory.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 28),
-                    child: Center(
-                      child: Column(
-                        children: [
-                          Icon(
-                            Icons.receipt_long_outlined,
-                            size: 44,
+                  IconButton(
+                    onPressed: () => Navigator.of(sheetContext).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              if (controller.orderHistory.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Center(
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.receipt_long_outlined,
+                          size: 44,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'No orders yet',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Completed orders from Checkout will appear here.',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'No orders yet',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Completed orders from Checkout will appear here.',
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  )
-                else
-                  Flexible(
-                    child: ListView.separated(
-                      shrinkWrap: true,
-                      itemCount: controller.orderHistory.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 10),
-                      itemBuilder: (_, index) {
-                        final order = controller.orderHistory[index];
-                        final dateStr =
-                            '${order.placedAt.year}-${order.placedAt.month.toString().padLeft(2, '0')}-${order.placedAt.day.toString().padLeft(2, '0')}';
-
-                        return Card(
-                          child: ListTile(
-                            leading: _MenuIconBox(
-                              icon: Icons.check_circle_outline_rounded,
-                              color: AppColors.success,
-                            ),
-                            title: Text(
-                              order.orderId,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                            subtitle: Text(
-                              '${order.itemCount} ${order.itemCount == 1 ? 'item' : 'items'} • $dateStr',
-                            ),
-                            trailing: Text(
-                              CurrencyFormatter.format(order.totalAmount),
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
+                        ),
+                      ],
                     ),
                   ),
-              ],
-            ),
+                )
+              else
+                Flexible(
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: controller.orderHistory.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    itemBuilder: (_, index) {
+                      final order = controller.orderHistory[index];
+                      final dateStr =
+                          '${order.placedAt.year}-${order.placedAt.month.toString().padLeft(2, '0')}-${order.placedAt.day.toString().padLeft(2, '0')}';
+
+                      return Card(
+                        child: ListTile(
+                          leading: _MenuIconBox(
+                            icon: Icons.check_circle_outline_rounded,
+                            color: AppColors.success,
+                          ),
+                          title: Text(
+                            order.orderId,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          subtitle: Text(
+                            '${order.itemCount} ${order.itemCount == 1 ? 'item' : 'items'} • $dateStr',
+                          ),
+                          trailing: Text(
+                            CurrencyFormatter.format(order.totalAmount),
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+            ],
           ),
         );
       },
@@ -373,70 +373,62 @@ class ProfileScreen extends GetView<ProfileController> {
   }
 
   void _showPaymentInfoDialog(BuildContext context) {
-    showDialog<void>(
+    AppNotifier.showTopDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Payment Methods'),
-        content: const Text(
-          'Shopora currently supports Cash on Delivery with a flat \$5.00 delivery charge per order.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Close'),
-          ),
-        ],
+      title: 'Payment Methods',
+      content: const Text(
+        'Shopora currently supports Cash on Delivery with a flat \$5.00 delivery charge per order.',
       ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Close'),
+        ),
+      ],
     );
   }
 
   void _showSupportDialog(BuildContext context) {
-    showDialog<void>(
+    AppNotifier.showTopDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Shopora Support'),
-        content: const Text(
-          'Shopora Mini Shop v1.0.0\nNeed help with an order? Reach us at support@shopora.app.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Close'),
-          ),
-        ],
+      title: 'Shopora Support',
+      content: const Text(
+        'Shopora Mini Shop v1.0.0\nNeed help with an order? Reach us at support@shopora.app.',
       ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Close'),
+        ),
+      ],
     );
   }
 
   void _showLogoutConfirmation(BuildContext context) {
-    showDialog<void>(
+    AppNotifier.showTopDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Logout'),
-        content: const Text('Are you sure you want to log out of Shopora?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
-            onPressed: () {
-              controller.logout();
-              Navigator.of(dialogContext).pop();
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  const SnackBar(
-                    content: Text('You have been logged out.'),
-                    duration: Duration(seconds: 2),
-                  ),
-                );
-            },
-            child: const Text('Logout'),
-          ),
-        ],
-      ),
+      title: 'Logout',
+      content: const Text('Are you sure you want to log out of Shopora?'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        ),
+        const SizedBox(width: 8),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+          onPressed: () {
+            controller.logout();
+            Navigator.of(context).pop();
+            AppNotifier.showTopSnackBar(
+              message: 'You have been logged out.',
+              icon: Icons.logout_rounded,
+              iconColor: AppColors.error,
+            );
+          },
+          child: const Text('Logout'),
+        ),
+      ],
     );
   }
 }

@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:shimmer/shimmer.dart';
 
-/// Centralized network image widget (upgraded with CachedNetworkImage + Shimmer in Stage 2).
+/// Cached network image with a theme-aware shimmer loading placeholder and error fallback.
 class AppCachedImage extends StatelessWidget {
   const AppCachedImage({
     super.key,
@@ -19,33 +21,24 @@ class AppCachedImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final colorScheme = theme.colorScheme;
 
     Widget content;
     if (imageUrl.trim().isEmpty) {
-      content = _buildPlaceholder(colorScheme);
+      content = _buildErrorPlaceholder(colorScheme);
     } else {
-      content = Image.network(
-        imageUrl,
+      content = CachedNetworkImage(
+        imageUrl: imageUrl,
         width: width,
         height: height,
         fit: fit,
-        loadingBuilder: (context, child, loadingProgress) {
-          if (loadingProgress == null) return child;
-          return Container(
-            width: width,
-            height: height,
-            color: colorScheme.surfaceContainerHighest,
-            alignment: Alignment.center,
-            child: const SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-          );
-        },
-        errorBuilder: (context, error, stackTrace) =>
-            _buildPlaceholder(colorScheme),
+        fadeInDuration: const Duration(milliseconds: 220),
+        fadeOutDuration: const Duration(milliseconds: 120),
+        placeholder: (context, url) => _buildShimmerPlaceholder(isDark),
+        errorWidget: (context, url, error) =>
+            _buildErrorPlaceholder(colorScheme),
       );
     }
 
@@ -58,7 +51,24 @@ class AppCachedImage extends StatelessWidget {
     return content;
   }
 
-  Widget _buildPlaceholder(ColorScheme colorScheme) {
+  Widget _buildShimmerPlaceholder(bool isDark) {
+    final baseColor =
+        isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0);
+    final highlightColor =
+        isDark ? const Color(0xFF334155) : const Color(0xFFF8FAFC);
+
+    return Shimmer.fromColors(
+      baseColor: baseColor,
+      highlightColor: highlightColor,
+      child: Container(
+        width: width,
+        height: height,
+        color: baseColor,
+      ),
+    );
+  }
+
+  Widget _buildErrorPlaceholder(ColorScheme colorScheme) {
     return Container(
       width: width,
       height: height,

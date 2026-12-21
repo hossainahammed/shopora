@@ -25,34 +25,59 @@ class OrderSuccessScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 92,
-                  height: 92,
-                  decoration: BoxDecoration(
-                    color: AppColors.success.withValues(alpha: 0.14),
-                    shape: BoxShape.circle,
+                TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0.4, end: 1.0),
+                  duration: const Duration(milliseconds: 520),
+                  curve: Curves.elasticOut,
+                  builder: (context, scale, child) => Transform.scale(
+                    scale: scale,
+                    child: child,
                   ),
-                  child: const Icon(
-                    Icons.check_circle_rounded,
-                    size: 56,
-                    color: AppColors.success,
+                  child: Container(
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(
+                      color: AppColors.success.withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.check_circle_rounded,
+                      size: 58,
+                      color: AppColors.success,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 24),
-                Text(
-                  'Order Placed!',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+                TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0.0, end: 1.0),
+                  duration: const Duration(milliseconds: 400),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, value, child) => Opacity(
+                    opacity: value,
+                    child: Transform.translate(
+                      offset: Offset(0, 14 * (1 - value)),
+                      child: child,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Thank you for shopping with Shopora. Your order has been confirmed and your cart has been cleared.',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                    height: 1.5,
+                  child: Column(
+                    children: [
+                      Text(
+                        'Order Placed!',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'Thank you for shopping with Shopora. Your order has been confirmed and your cart has been cleared.',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          height: 1.5,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 if (total > 0) ...[

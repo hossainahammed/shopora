@@ -21,7 +21,7 @@ class AppColors {
   static const Color lightTextPrimary = Color(0xFF0F172A);
   static const Color lightTextSecondary = Color(0xFF64748B);
 
-  // Dark Surfaces (used in Stage 2)
+  // Dark Surfaces 
   static const Color darkBackground = Color(0xFF0B1120);
   static const Color darkSurface = Color(0xFF151E32);
   static const Color darkSurfaceVariant = Color(0xFF1E293B);
