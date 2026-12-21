@@ -1,4 +1,4 @@
-import '../../domain/entities/category.dart';
+import 'package:shopora/features/products/domain/entities/category.dart';
 
 class CategoryModel extends ProductCategory {
   const CategoryModel({

@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 
-import '../../../../core/constants/app_constants.dart';
-import '../../../products/domain/entities/product.dart';
-import '../../domain/entities/cart_item.dart';
-import '../../domain/repositories/cart_repository.dart';
+import 'package:shopora/core/constants/app_constants.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
+import 'package:shopora/features/cart/domain/entities/cart_item.dart';
+import 'package:shopora/features/cart/domain/repositories/cart_repository.dart';
 
 class CartController extends GetxController {
   CartController({required CartRepository repository})

@@ -1,12 +1,14 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/error/exceptions.dart';
-import '../../../../core/utils/debouncer.dart';
-import '../../domain/entities/category.dart';
-import '../../domain/entities/product.dart';
-import '../../domain/repositories/product_repository.dart';
+import 'package:shopora/core/constants/app_constants.dart';
+import 'package:shopora/core/error/exceptions.dart';
+import 'package:shopora/core/utils/debouncer.dart';
+import 'package:shopora/features/products/domain/entities/category.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
+import 'package:shopora/features/products/domain/repositories/product_repository.dart';
 
 class ProductListController extends GetxController {
   ProductListController({required ProductRepository repository})
@@ -22,6 +24,8 @@ class ProductListController extends GetxController {
   );
 
   final RxList<Product> products = <Product>[].obs;
+  final RxList<Product> featuredProducts = <Product>[].obs;
+  final RxList<Product> latestArrivals = <Product>[].obs;
   final RxList<ProductCategory> categories = <ProductCategory>[
     ProductCategory.all,
   ].obs;
@@ -129,6 +133,9 @@ class ProductListController extends GetxController {
 
       if (reset) {
         products.assignAll(result.products);
+        if (!isSearching && selectedCategory.value.isAll) {
+          _updateHomeShowcases(result.products);
+        }
       } else {
         products.addAll(result.products);
       }
@@ -228,6 +235,30 @@ class ProductListController extends GetxController {
       );
     }
     searchFocusNode.requestFocus();
+  }
+
+  void _updateHomeShowcases(List<Product> source) {
+    if (source.isEmpty) {
+      featuredProducts.clear();
+      latestArrivals.clear();
+      return;
+    }
+
+    final random = Random();
+    final shuffledForBanner = List<Product>.from(source)..shuffle(random);
+    featuredProducts.assignAll(shuffledForBanner.take(4));
+
+    final shuffledForLatest = List<Product>.from(source)..shuffle(random);
+    latestArrivals.assignAll(shuffledForLatest.take(6));
+  }
+
+  void scrollToCatalog() {
+    if (!scrollController.hasClients) return;
+    scrollController.animateTo(
+      430,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void retry() {

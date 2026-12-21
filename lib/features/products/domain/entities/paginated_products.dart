@@ -1,4 +1,4 @@
-import 'product.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
 
 class PaginatedProducts {
   const PaginatedProducts({

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../core/error/exceptions.dart';
-import '../../domain/entities/product.dart';
-import '../../domain/repositories/product_repository.dart';
+import 'package:shopora/core/error/exceptions.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
+import 'package:shopora/features/products/domain/repositories/product_repository.dart';
 
 class ProductDetailController extends GetxController {
   ProductDetailController({

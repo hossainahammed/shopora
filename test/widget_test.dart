@@ -75,7 +75,8 @@ void main() {
     expect(find.text('Hi, Alex'), findsOneWidget);
     expect(find.text('Search products...'), findsOneWidget);
     expect(find.text('Shop by Categories'), findsOneWidget);
+    expect(find.text('Latest arrivals'), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
-    expect(find.text('Essence Mascara Lash Princess'), findsOneWidget);
+    expect(find.text('Essence Mascara Lash Princess'), findsAtLeastNWidgets(1));
   });
 }

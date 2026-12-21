@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../app/theme/app_colors.dart';
+import 'package:shopora/app/theme/app_colors.dart';
 
 class AppNotifier {
   AppNotifier._();

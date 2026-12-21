@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/widgets/app_cached_image.dart';
-import '../../domain/entities/cart_item.dart';
+import 'package:shopora/app/theme/app_colors.dart';
+import 'package:shopora/core/utils/currency_formatter.dart';
+import 'package:shopora/core/widgets/app_cached_image.dart';
+import 'package:shopora/features/cart/domain/entities/cart_item.dart';
 
 class CartItemTile extends StatelessWidget {
   const CartItemTile({

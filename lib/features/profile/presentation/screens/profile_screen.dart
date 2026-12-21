@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../app/routes/app_routes.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/theme_controller.dart';
-import '../../../../core/utils/app_notifier.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/widgets/app_cached_image.dart';
-import '../../../cart/presentation/controllers/cart_controller.dart';
-import '../../../favorites/presentation/controllers/favorites_controller.dart';
-import '../controllers/profile_controller.dart';
+import 'package:shopora/app/routes/app_routes.dart';
+import 'package:shopora/app/theme/app_colors.dart';
+import 'package:shopora/app/theme/theme_controller.dart';
+import 'package:shopora/core/utils/app_notifier.dart';
+import 'package:shopora/core/utils/currency_formatter.dart';
+import 'package:shopora/core/widgets/app_cached_image.dart';
+import 'package:shopora/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:shopora/features/favorites/presentation/controllers/favorites_controller.dart';
+import 'package:shopora/features/profile/presentation/controllers/profile_controller.dart';
 
 class ProfileScreen extends GetView<ProfileController> {
   const ProfileScreen({
@@ -351,33 +350,30 @@ class ProfileScreen extends GetView<ProfileController> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                TextField(
+                const SizedBox(height: 14),
+                _LabeledInputField(
+                  label: 'Full Name',
                   controller: nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Full Name',
-                    prefixIcon: Icon(Icons.person_outline_rounded),
-                  ),
+                  hintText: 'Enter your full name',
+                  icon: Icons.person_outline_rounded,
                 ),
-                const SizedBox(height: 12),
-                TextField(
+                const SizedBox(height: 14),
+                _LabeledInputField(
+                  label: 'Email Address',
                   controller: emailController,
+                  hintText: 'Enter your email address',
+                  icon: Icons.email_outlined,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email Address',
-                    prefixIcon: Icon(Icons.email_outlined),
-                  ),
                 ),
-                const SizedBox(height: 12),
-                TextField(
+                const SizedBox(height: 14),
+                _LabeledInputField(
+                  label: 'Shipping Address',
                   controller: addressController,
+                  hintText: 'Enter your shipping address',
+                  icon: Icons.location_on_outlined,
                   maxLines: 2,
-                  decoration: const InputDecoration(
-                    labelText: 'Shipping Address',
-                    prefixIcon: Icon(Icons.location_on_outlined),
-                  ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 20),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -610,20 +606,26 @@ class _ProfileHeaderCard extends StatelessWidget {
                   width: 64,
                   height: 64,
                   padding: const EdgeInsets.all(3),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      colors: [Color(0xFFFF3D68), Color(0xFFFF884B)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    gradient: theme.brightness == Brightness.dark
+                        ? const LinearGradient(
+                            colors: [Color(0xFFF5F5F7), Color(0xFF52525B)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          )
+                        : const LinearGradient(
+                            colors: [Color(0xFF3E2C22), Color(0xFFC48B5C)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
                   ),
                   child: CircleAvatar(
                     backgroundColor: theme.cardTheme.color,
-                    child: const Icon(
+                    child: Icon(
                       Icons.person_rounded,
                       size: 32,
-                      color: Color(0xFFFF555B),
+                      color: theme.colorScheme.primary,
                     ),
                   ),
                 ),
@@ -809,6 +811,53 @@ class _ProfileMenuTile extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             )
           : null,
+    );
+  }
+}
+
+class _LabeledInputField extends StatelessWidget {
+  const _LabeledInputField({
+    required this.label,
+    required this.controller,
+    required this.hintText,
+    required this.icon,
+    this.keyboardType,
+    this.maxLines = 1,
+  });
+
+  final String label;
+  final TextEditingController controller;
+  final String hintText;
+  final IconData icon;
+  final TextInputType? keyboardType;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 6),
+          child: Text(
+            label,
+            style: theme.textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        TextField(
+          controller: controller,
+          keyboardType: keyboardType,
+          maxLines: maxLines,
+          decoration: InputDecoration(
+            hintText: hintText,
+            prefixIcon: Icon(icon),
+          ),
+        ),
+      ],
     );
   }
 }

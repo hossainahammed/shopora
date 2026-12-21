@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'animated_tap_scale.dart';
+import 'package:shopora/app/theme/app_colors.dart';
+import 'package:shopora/core/widgets/animated_tap_scale.dart';
 
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({
@@ -16,20 +17,25 @@ class BottomNavBar extends StatelessWidget {
   final ValueChanged<int> onTabSelected;
   final VoidCallback onSearchTap;
 
-  static const LinearGradient _accentGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFFFF3D68), Color(0xFFFF884B)],
-  );
-
-  static const Color _activeLabelColor = Color(0xFFFF555B);
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final barSurface = theme.cardTheme.color ?? theme.colorScheme.surface;
     final inactiveColor = theme.colorScheme.onSurfaceVariant;
+    final activeColor = isDark ? AppColors.primaryDark : AppColors.primary;
+    final fabGradient = isDark
+        ? const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFFFFFFF), Color(0xFFDCDCE2)],
+          )
+        : const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF3E2C22), Color(0xFF1E140F)],
+          );
+    final fabIconColor = isDark ? AppColors.darkBackground : Colors.white;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Padding(
@@ -54,15 +60,14 @@ class BottomNavBar extends StatelessWidget {
                 painter: _CurvedWaveNavPainter(
                   color: barSurface,
                   shadowColor: isDark
-                      ? Colors.black.withValues(alpha: 0.45)
-                      : const Color(0xFF0F172A).withValues(alpha: 0.12),
+                      ? Colors.black.withValues(alpha: 0.5)
+                      : const Color(0xFF2B1E17).withValues(alpha: 0.12),
                   borderColor: isDark
-                      ? theme.dividerColor.withValues(alpha: 0.65)
-                      : Colors.white.withValues(alpha: 0.8),
+                      ? theme.dividerColor.withValues(alpha: 0.7)
+                      : AppColors.lightBorder.withValues(alpha: 0.9),
                 ),
               ),
             ),
-
             Positioned(
               left: 8,
               right: 8,
@@ -76,6 +81,7 @@ class BottomNavBar extends StatelessWidget {
                       icon: Icons.home_outlined,
                       activeIcon: Icons.home_rounded,
                       isActive: currentIndex == 0,
+                      activeColor: activeColor,
                       inactiveColor: inactiveColor,
                       onTap: () => onTabSelected(0),
                     ),
@@ -86,6 +92,7 @@ class BottomNavBar extends StatelessWidget {
                       icon: Icons.shopping_bag_outlined,
                       activeIcon: Icons.shopping_bag_rounded,
                       isActive: currentIndex == 1,
+                      activeColor: activeColor,
                       inactiveColor: inactiveColor,
                       badgeCount: cartCount,
                       onTap: () => onTabSelected(1),
@@ -98,6 +105,7 @@ class BottomNavBar extends StatelessWidget {
                       icon: Icons.receipt_long_outlined,
                       activeIcon: Icons.receipt_long_rounded,
                       isActive: currentIndex == 2,
+                      activeColor: activeColor,
                       inactiveColor: inactiveColor,
                       onTap: () => onTabSelected(2),
                     ),
@@ -108,6 +116,7 @@ class BottomNavBar extends StatelessWidget {
                       icon: Icons.person_outline_rounded,
                       activeIcon: Icons.person_rounded,
                       isActive: currentIndex == 3,
+                      activeColor: activeColor,
                       inactiveColor: inactiveColor,
                       onTap: () => onTabSelected(3),
                     ),
@@ -115,7 +124,6 @@ class BottomNavBar extends StatelessWidget {
                 ],
               ),
             ),
-
             Positioned(
               top: 2,
               child: AnimatedTapScale(
@@ -130,8 +138,8 @@ class BottomNavBar extends StatelessWidget {
                     boxShadow: [
                       BoxShadow(
                         color: isDark
-                            ? Colors.black.withValues(alpha: 0.45)
-                            : const Color(0xFF0F172A).withValues(alpha: 0.13),
+                            ? Colors.black.withValues(alpha: 0.5)
+                            : const Color(0xFF2B1E17).withValues(alpha: 0.16),
                         blurRadius: 16,
                         offset: const Offset(0, 6),
                       ),
@@ -144,15 +152,15 @@ class BottomNavBar extends StatelessWidget {
                       onTap: onSearchTap,
                       customBorder: const CircleBorder(),
                       child: Ink(
-                        decoration: const BoxDecoration(
-                          gradient: _accentGradient,
+                        decoration: BoxDecoration(
+                          gradient: fabGradient,
                           shape: BoxShape.circle,
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Icon(
                             Icons.search_rounded,
-                            color: Colors.white,
-                            size: 26,
+                            color: fabIconColor,
+                            size: 25,
                           ),
                         ),
                       ),
@@ -174,6 +182,7 @@ class _NavTabItem extends StatelessWidget {
     required this.icon,
     required this.activeIcon,
     required this.isActive,
+    required this.activeColor,
     required this.inactiveColor,
     required this.onTap,
     this.badgeCount = 0,
@@ -183,20 +192,18 @@ class _NavTabItem extends StatelessWidget {
   final IconData icon;
   final IconData activeIcon;
   final bool isActive;
+  final Color activeColor;
   final Color inactiveColor;
   final VoidCallback onTap;
   final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
-    final Widget iconWidget = isActive
-        ? ShaderMask(
-            shaderCallback: (bounds) =>
-                BottomNavBar._accentGradient.createShader(bounds),
-            blendMode: BlendMode.srcIn,
-            child: Icon(activeIcon, size: 24, color: Colors.white),
-          )
-        : Icon(icon, size: 23, color: inactiveColor);
+    final Widget iconWidget = Icon(
+      isActive ? activeIcon : icon,
+      size: isActive ? 24 : 23,
+      color: isActive ? activeColor : inactiveColor,
+    );
 
     return InkWell(
       onTap: onTap,
@@ -232,7 +239,7 @@ class _NavTabItem extends StatelessWidget {
                             minHeight: 16,
                           ),
                           decoration: BoxDecoration(
-                            color: BottomNavBar._activeLabelColor,
+                            color: AppColors.accent,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           alignment: Alignment.center,
@@ -259,7 +266,7 @@ class _NavTabItem extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-              color: isActive ? BottomNavBar._activeLabelColor : inactiveColor,
+              color: isActive ? activeColor : inactiveColor,
             ),
           ),
         ],
@@ -284,7 +291,7 @@ class _CurvedWaveNavPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final centerX = w / 2;
-    const cornerRadius = 24.0;
+    const cornerRadius = 26.0;
     const sideTopY = 20.0;
     const peakY = 4.0;
     const cradleDepth = 46.0;
@@ -292,7 +299,14 @@ class _CurvedWaveNavPainter extends CustomPainter {
     final path = Path()
       ..moveTo(0, sideTopY + cornerRadius)
       ..quadraticBezierTo(0, sideTopY, cornerRadius, sideTopY - 4)
-      ..cubicTo(w * 0.18, sideTopY - 10, w * 0.24, peakY, w * 0.32, peakY)
+      ..cubicTo(
+        w * 0.18,
+        sideTopY - 10,
+        w * 0.24,
+        peakY,
+        w * 0.32,
+        peakY,
+      )
       ..cubicTo(
         w * 0.40,
         peakY,
@@ -301,7 +315,14 @@ class _CurvedWaveNavPainter extends CustomPainter {
         centerX,
         cradleDepth,
       )
-      ..cubicTo(centerX + 42, cradleDepth, w * 0.60, peakY, w * 0.68, peakY)
+      ..cubicTo(
+        centerX + 42,
+        cradleDepth,
+        w * 0.60,
+        peakY,
+        w * 0.68,
+        peakY,
+      )
       ..cubicTo(
         w * 0.76,
         peakY,
@@ -317,7 +338,7 @@ class _CurvedWaveNavPainter extends CustomPainter {
       ..quadraticBezierTo(0, h, 0, h - cornerRadius)
       ..close();
 
-    canvas.drawShadow(path, shadowColor, 14, true);
+    canvas.drawShadow(path, shadowColor, 16, true);
 
     final fillPaint = Paint()
       ..color = color

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../app/routes/app_routes.dart';
-import '../../../../app/shell/main_shell_controller.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/utils/currency_formatter.dart';
+import 'package:shopora/app/routes/app_routes.dart';
+import 'package:shopora/app/shell/main_shell_controller.dart';
+import 'package:shopora/app/theme/app_colors.dart';
+import 'package:shopora/core/utils/currency_formatter.dart';
 
 class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key});

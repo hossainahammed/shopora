@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/utils/app_notifier.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/widgets/animated_tap_scale.dart';
-import '../../../../core/widgets/app_cached_image.dart';
-import '../../../favorites/presentation/controllers/favorites_controller.dart';
-import '../../domain/entities/product.dart';
+import 'package:shopora/app/theme/app_colors.dart';
+import 'package:shopora/core/utils/app_notifier.dart';
+import 'package:shopora/core/utils/currency_formatter.dart';
+import 'package:shopora/core/widgets/animated_tap_scale.dart';
+import 'package:shopora/core/widgets/app_cached_image.dart';
+import 'package:shopora/features/favorites/presentation/controllers/favorites_controller.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({

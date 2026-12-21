@@ -1,4 +1,4 @@
-import '../entities/cart_item.dart';
+import 'package:shopora/features/cart/domain/entities/cart_item.dart';
 
 abstract class CartRepository {
   Future<List<CartItem>> loadCart();

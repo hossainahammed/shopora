@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/app_notifier.dart';
-import '../../../../core/widgets/app_cached_image.dart';
-import '../../domain/entities/category.dart';
+import 'package:shopora/core/utils/app_notifier.dart';
+import 'package:shopora/core/widgets/app_cached_image.dart';
+import 'package:shopora/features/products/domain/entities/category.dart';
 
 class CategoryChipsBar extends StatelessWidget {
   const CategoryChipsBar({

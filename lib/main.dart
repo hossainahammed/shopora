@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shopora/app.dart';
 
-import 'app/theme/theme_controller.dart';
-import 'core/storage/local_storage_service.dart';
+import 'package:shopora/app/theme/theme_controller.dart';
+import 'package:shopora/core/storage/local_storage_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

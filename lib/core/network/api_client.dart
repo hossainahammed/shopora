@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import '../constants/api_constants.dart';
-import '../error/exceptions.dart';
-import 'api_logger.dart';
+import 'package:shopora/core/constants/api_constants.dart';
+import 'package:shopora/core/error/exceptions.dart';
+import 'package:shopora/core/network/api_logger.dart';
 
 class ApiClient {
   ApiClient({

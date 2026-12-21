@@ -1,18 +1,18 @@
 import 'package:get/get.dart';
 
-import '../../core/network/api_client.dart';
-import '../../core/storage/local_storage_service.dart';
-import '../../features/cart/data/datasources/cart_local_datasource.dart';
-import '../../features/cart/data/repositories/cart_repository_impl.dart';
-import '../../features/cart/domain/repositories/cart_repository.dart';
-import '../../features/cart/presentation/controllers/cart_controller.dart';
-import '../../features/favorites/presentation/controllers/favorites_controller.dart';
-import '../../features/products/data/datasources/product_remote_datasource.dart';
-import '../../features/products/data/repositories/product_repository_impl.dart';
-import '../../features/products/domain/repositories/product_repository.dart';
-import '../../features/products/presentation/controllers/product_list_controller.dart';
-import '../../features/profile/presentation/controllers/profile_controller.dart';
-import '../shell/main_shell_controller.dart';
+import 'package:shopora/core/network/api_client.dart';
+import 'package:shopora/core/storage/local_storage_service.dart';
+import 'package:shopora/features/cart/data/datasources/cart_local_datasource.dart';
+import 'package:shopora/features/cart/data/repositories/cart_repository_impl.dart';
+import 'package:shopora/features/cart/domain/repositories/cart_repository.dart';
+import 'package:shopora/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:shopora/features/favorites/presentation/controllers/favorites_controller.dart';
+import 'package:shopora/features/products/data/datasources/product_remote_datasource.dart';
+import 'package:shopora/features/products/data/repositories/product_repository_impl.dart';
+import 'package:shopora/features/products/domain/repositories/product_repository.dart';
+import 'package:shopora/features/products/presentation/controllers/product_list_controller.dart';
+import 'package:shopora/features/profile/presentation/controllers/profile_controller.dart';
+import 'package:shopora/app/shell/main_shell_controller.dart';
 
 class InitialBinding extends Bindings {
   @override

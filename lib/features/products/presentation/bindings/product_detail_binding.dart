@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 
-import '../../domain/entities/product.dart';
-import '../../domain/repositories/product_repository.dart';
-import '../controllers/product_detail_controller.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
+import 'package:shopora/features/products/domain/repositories/product_repository.dart';
+import 'package:shopora/features/products/presentation/controllers/product_detail_controller.dart';
 
 class ProductDetailBinding extends Bindings {
   @override

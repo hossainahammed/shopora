@@ -1,9 +1,9 @@
-import '../../../../core/constants/api_constants.dart';
-import '../../../../core/error/exceptions.dart';
-import '../../../../core/network/api_client.dart';
-import '../models/category_model.dart';
-import '../models/paginated_products_model.dart';
-import '../models/product_model.dart';
+import 'package:shopora/core/constants/api_constants.dart';
+import 'package:shopora/core/error/exceptions.dart';
+import 'package:shopora/core/network/api_client.dart';
+import 'package:shopora/features/products/data/models/category_model.dart';
+import 'package:shopora/features/products/data/models/paginated_products_model.dart';
+import 'package:shopora/features/products/data/models/product_model.dart';
 
 abstract class ProductRemoteDataSource {
   Future<PaginatedProductsModel> getProducts({

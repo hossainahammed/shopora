@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/app_cached_image.dart';
+import 'package:shopora/core/widgets/app_cached_image.dart';
 
 class ProductImageGallery extends StatelessWidget {
   const ProductImageGallery({

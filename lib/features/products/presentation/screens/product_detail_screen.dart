@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../app/routes/app_routes.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/utils/app_notifier.dart';
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/widgets/app_state_views.dart';
-import '../../../../core/widgets/shimmer_placeholders.dart';
-import '../../../cart/presentation/controllers/cart_controller.dart';
-import '../../domain/entities/product.dart';
-import '../controllers/product_detail_controller.dart';
-import '../widgets/cart_badge_button.dart';
-import '../widgets/product_image_gallery.dart';
+import 'package:shopora/app/routes/app_routes.dart';
+import 'package:shopora/app/theme/app_colors.dart';
+import 'package:shopora/core/utils/app_notifier.dart';
+import 'package:shopora/core/utils/currency_formatter.dart';
+import 'package:shopora/core/widgets/app_state_views.dart';
+import 'package:shopora/core/widgets/shimmer_placeholders.dart';
+import 'package:shopora/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
+import 'package:shopora/features/products/presentation/controllers/product_detail_controller.dart';
+import 'package:shopora/features/products/presentation/widgets/cart_badge_button.dart';
+import 'package:shopora/features/products/presentation/widgets/product_image_gallery.dart';
 
 class ProductDetailScreen extends GetView<ProductDetailController> {
   const ProductDetailScreen({super.key});

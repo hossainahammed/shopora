@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/currency_formatter.dart';
-import '../../../cart/domain/entities/cart_item.dart';
+import 'package:shopora/core/utils/currency_formatter.dart';
+import 'package:shopora/features/cart/domain/entities/cart_item.dart';
 
 class OrderSummaryCard extends StatelessWidget {
   const OrderSummaryCard({

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/storage/local_storage_service.dart';
+import 'package:shopora/core/storage/local_storage_service.dart';
 
 class ThemeController extends GetxController {
   ThemeController({LocalStorageService? storage}) : _storage = storage {

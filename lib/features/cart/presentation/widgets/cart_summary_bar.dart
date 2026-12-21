@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/utils/currency_formatter.dart';
+import 'package:shopora/core/utils/currency_formatter.dart';
 
 class CartSummaryBar extends StatelessWidget {
   const CartSummaryBar({

@@ -1,5 +1,5 @@
-import '../../domain/entities/paginated_products.dart';
-import 'product_model.dart';
+import 'package:shopora/features/products/domain/entities/paginated_products.dart';
+import 'package:shopora/features/products/data/models/product_model.dart';
 
 class PaginatedProductsModel extends PaginatedProducts {
   const PaginatedProductsModel({

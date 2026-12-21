@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../app/routes/app_routes.dart';
-import '../../../../core/widgets/app_state_views.dart';
-import '../../../cart/presentation/controllers/cart_controller.dart';
-import '../../../profile/presentation/controllers/profile_controller.dart';
-import '../widgets/order_summary_card.dart';
+import 'package:shopora/app/routes/app_routes.dart';
+import 'package:shopora/core/widgets/app_state_views.dart';
+import 'package:shopora/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:shopora/features/profile/presentation/controllers/profile_controller.dart';
+import 'package:shopora/features/checkout/presentation/widgets/order_summary_card.dart';
 
 class CheckoutScreen extends GetView<CartController> {
   const CheckoutScreen({

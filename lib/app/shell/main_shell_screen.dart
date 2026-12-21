@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/widgets/bottom_nav_bar.dart';
-import '../../features/cart/presentation/controllers/cart_controller.dart';
-import '../../features/cart/presentation/screens/cart_screen.dart';
-import '../../features/checkout/presentation/screens/checkout_screen.dart';
-import '../../features/products/presentation/controllers/product_list_controller.dart';
-import '../../features/products/presentation/screens/product_list_screen.dart';
-import '../../features/profile/presentation/screens/profile_screen.dart';
-import 'main_shell_controller.dart';
+import 'package:shopora/core/widgets/bottom_nav_bar.dart';
+import 'package:shopora/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:shopora/features/cart/presentation/screens/cart_screen.dart';
+import 'package:shopora/features/checkout/presentation/screens/checkout_screen.dart';
+import 'package:shopora/features/products/presentation/controllers/product_list_controller.dart';
+import 'package:shopora/features/products/presentation/screens/product_list_screen.dart';
+import 'package:shopora/features/profile/presentation/screens/profile_screen.dart';
+import 'package:shopora/app/shell/main_shell_controller.dart';
 
 class MainShellScreen extends GetView<MainShellController> {
   const MainShellScreen({super.key});

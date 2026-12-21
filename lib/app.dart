@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'app/bindings/initial_binding.dart';
-import 'app/routes/app_pages.dart';
-import 'app/routes/app_routes.dart';
-import 'app/theme/app_theme.dart';
-import 'app/theme/theme_controller.dart';
+import 'package:shopora/app/bindings/initial_binding.dart';
+import 'package:shopora/app/routes/app_pages.dart';
+import 'package:shopora/app/routes/app_routes.dart';
+import 'package:shopora/app/theme/app_theme.dart';
+import 'package:shopora/app/theme/theme_controller.dart';
 
 class ShoporaApp extends StatelessWidget {
   const ShoporaApp({super.key});

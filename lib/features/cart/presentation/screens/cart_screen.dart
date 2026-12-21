@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../app/routes/app_routes.dart';
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/utils/app_notifier.dart';
-import '../../../../core/widgets/app_state_views.dart';
-import '../../../favorites/presentation/controllers/favorites_controller.dart';
-import '../controllers/cart_controller.dart';
-import '../widgets/cart_item_tile.dart';
-import '../widgets/cart_summary_bar.dart';
+import 'package:shopora/app/routes/app_routes.dart';
+import 'package:shopora/app/theme/app_colors.dart';
+import 'package:shopora/core/utils/app_notifier.dart';
+import 'package:shopora/core/widgets/app_state_views.dart';
+import 'package:shopora/features/favorites/presentation/controllers/favorites_controller.dart';
+import 'package:shopora/features/cart/presentation/controllers/cart_controller.dart';
+import 'package:shopora/features/cart/presentation/widgets/cart_item_tile.dart';
+import 'package:shopora/features/cart/presentation/widgets/cart_summary_bar.dart';
 
 class CartScreen extends GetView<CartController> {
   const CartScreen({

@@ -1,5 +1,5 @@
-import '../../../products/data/models/product_model.dart';
-import '../../domain/entities/cart_item.dart';
+import 'package:shopora/features/products/data/models/product_model.dart';
+import 'package:shopora/features/cart/domain/entities/cart_item.dart';
 
 class CartItemModel extends CartItem {
   const CartItemModel({

@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../app/routes/app_routes.dart';
-import '../../../../app/shell/main_shell_controller.dart';
-import '../../../../core/widgets/app_state_views.dart';
-import '../../../../core/widgets/shimmer_placeholders.dart';
-import '../../../../core/widgets/theme_toggle_button.dart';
-import '../../../profile/presentation/controllers/profile_controller.dart';
-import '../controllers/product_list_controller.dart';
-import '../widgets/cart_badge_button.dart';
-import '../widgets/category_chips_bar.dart';
-import '../widgets/product_card.dart';
-import '../widgets/product_search_bar.dart';
+import 'package:shopora/app/routes/app_routes.dart';
+import 'package:shopora/app/shell/main_shell_controller.dart';
+import 'package:shopora/core/widgets/app_state_views.dart';
+import 'package:shopora/core/widgets/shimmer_placeholders.dart';
+import 'package:shopora/core/widgets/theme_toggle_button.dart';
+import 'package:shopora/features/profile/presentation/controllers/profile_controller.dart';
+import 'package:shopora/features/products/presentation/controllers/product_list_controller.dart';
+import 'package:shopora/features/products/presentation/widgets/cart_badge_button.dart';
+import 'package:shopora/features/products/presentation/widgets/category_chips_bar.dart';
+import 'package:shopora/features/products/presentation/widgets/featured_promo_card.dart';
+import 'package:shopora/features/products/presentation/widgets/latest_arrivals_section.dart';
+import 'package:shopora/features/products/presentation/widgets/product_card.dart';
+import 'package:shopora/features/products/presentation/widgets/product_search_bar.dart';
 
 class ProductListScreen extends GetView<ProductListController> {
   const ProductListScreen({
@@ -207,12 +209,56 @@ class ProductListScreen extends GetView<ProductListController> {
                 );
               }
 
+              final showHomeShowcases =
+                  !controller.isSearching &&
+                  controller.selectedCategory.value.isAll &&
+                  controller.featuredProducts.isNotEmpty;
+
               return RefreshIndicator(
                 onRefresh: controller.refreshProducts,
                 child: CustomScrollView(
                   controller: controller.scrollController,
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
+                    if (showHomeShowcases) ...[
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 4, bottom: 14),
+                          child: FeaturedPromoCard(
+                            products: controller.featuredProducts.toList(),
+                            onShopNow: (product) => Get.toNamed(
+                              AppRoutes.productDetail,
+                              arguments: product,
+                            ),
+                          ),
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: LatestArrivalsSection(
+                            products: controller.latestArrivals.toList(),
+                            onProductTap: (product) => Get.toNamed(
+                              AppRoutes.productDetail,
+                              arguments: product,
+                            ),
+                            onSeeAll: controller.scrollToCatalog,
+                          ),
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                          child: Text(
+                            'All Products',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: -0.2,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                     SliverPadding(
                       padding: const EdgeInsets.fromLTRB(
                         horizontalPadding,

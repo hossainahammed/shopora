@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import '../../../../core/storage/local_storage_service.dart';
-import '../models/cart_item_model.dart';
+import 'package:shopora/core/storage/local_storage_service.dart';
+import 'package:shopora/features/cart/data/models/cart_item_model.dart';
 
 abstract class CartLocalDataSource {
   Future<List<CartItemModel>> getCachedCart();

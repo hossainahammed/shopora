@@ -1,8 +1,8 @@
-import '../../domain/entities/category.dart';
-import '../../domain/entities/paginated_products.dart';
-import '../../domain/entities/product.dart';
-import '../../domain/repositories/product_repository.dart';
-import '../datasources/product_remote_datasource.dart';
+import 'package:shopora/features/products/domain/entities/category.dart';
+import 'package:shopora/features/products/domain/entities/paginated_products.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
+import 'package:shopora/features/products/domain/repositories/product_repository.dart';
+import 'package:shopora/features/products/data/datasources/product_remote_datasource.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
   const ProductRepositoryImpl({required ProductRemoteDataSource remoteDataSource})

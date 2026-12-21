@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 
-import '../../../../core/storage/local_storage_service.dart';
-import '../../../products/data/models/product_model.dart';
-import '../../../products/domain/entities/product.dart';
+import 'package:shopora/core/storage/local_storage_service.dart';
+import 'package:shopora/features/products/data/models/product_model.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
 
 class FavoritesController extends GetxController {
   FavoritesController({LocalStorageService? storage}) : _storage = storage;

@@ -1,6 +1,6 @@
-import '../entities/category.dart';
-import '../entities/paginated_products.dart';
-import '../entities/product.dart';
+import 'package:shopora/features/products/domain/entities/category.dart';
+import 'package:shopora/features/products/domain/entities/paginated_products.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
 
 abstract class ProductRepository {
   Future<PaginatedProducts> getProducts({

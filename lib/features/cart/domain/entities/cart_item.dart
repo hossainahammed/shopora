@@ -1,4 +1,4 @@
-import '../../../products/domain/entities/product.dart';
+import 'package:shopora/features/products/domain/entities/product.dart';
 
 class CartItem {
   const CartItem({
